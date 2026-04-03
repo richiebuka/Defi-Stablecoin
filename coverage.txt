@@ -1,0 +1,827 @@
+Compiling 37 files with Solc 0.8.30
+Solc 0.8.30 finished in 1.02s
+Compiler run successful!
+Analysing contracts...
+Running tests...
+
+Ran 14 tests for test/DSCEngineTest.t.sol:DSCEngineTest
+[PASS] testBurnDsc() (gas: 251749)
+[PASS] testCanDepositCollateralAndGetAccountInfo() (gas: 136425)
+[PASS] testCollateralDepositedEventEmitted() (gas: 87896)
+[PASS] testDepositCollateralAndMintDsc() (gas: 219020)
+[PASS] testGetTokenAmountFromUsd() (gas: 25201)
+[PASS] testGetUsdValue() (gas: 25280)
+[PASS] testLiquidationFailsIfNotUnderCollateralized() (gas: 252787)
+[PASS] testMintDsc() (gas: 216610)
+[PASS] testRedeemCollateral() (gas: 257614)
+[PASS] testRedeemCollateralAndBurnDsc() (gas: 279498)
+[PASS] testRevertIfHealthFactorIsBroken() (gas: 222619)
+[PASS] testRevertIfTokenLengthDoesNotMatchPriceFeedLength() (gas: 184638)
+[PASS] testRevertsIfCollateralZero() (gas: 43420)
+[PASS] testRevertsWithUnapprovedCollateral() (gas: 926817)
+Suite result: ok. 14 passed; 0 failed; 0 skipped; finished in 13.14ms (39.25ms CPU time)
+
+Ran 1 test suite in 33.20ms (13.14ms CPU time): 14 tests passed, 0 failed, 0 skipped (14 total tests)
+script/DeployDSC.s.sol:
+- Line (location: (source ID: 31, lines: 14..30, bytes: 394..1108), hits: 14) -> "function run() external returns ...urn (dsc, engine, config);\n    }"
+- Function "run" (location: (source ID: 31, lines: 14..30, bytes: 394..1108), hits: 14) -> "function run() external returns ...urn (dsc, engine, config);\n    }"
+- Line (location: (source ID: 31, lines: 15..16, bytes: 487..527), hits: 14) -> "HelperConfig config = new HelperConfig()"
+- Statement (location: (source ID: 31, lines: 15..16, bytes: 487..527), hits: 14) -> "HelperConfig config = new HelperConfig()"
+- Statement (location: (source ID: 31, lines: 15..16, bytes: 509..527), hits: 14) -> "new HelperConfig()"
+- Line (location: (source ID: 31, lines: 16..18, bytes: 537..679), hits: 14) -> "(address ethUsdPriceFeed, addres...    config.activeNetworkConfig()"
+- Statement (location: (source ID: 31, lines: 16..18, bytes: 537..679), hits: 14) -> "(address ethUsdPriceFeed, addres...    config.activeNetworkConfig()"
+- Line (location: (source ID: 31, lines: 17..18, bytes: 651..679), hits: 14) -> "config.activeNetworkConfig()"
+- Statement (location: (source ID: 31, lines: 17..18, bytes: 651..679), hits: 14) -> "config.activeNetworkConfig()"
+- Line (location: (source ID: 31, lines: 19..20, bytes: 690..719), hits: 14) -> "tokenAddresses = [weth, wbtc]"
+- Statement (location: (source ID: 31, lines: 19..20, bytes: 690..719), hits: 14) -> "tokenAddresses = [weth, wbtc]"
+- Line (location: (source ID: 31, lines: 20..21, bytes: 729..784), hits: 14) -> "priceFeedAddresses = [ethUsdPriceFeed, btcUsdPriceFeed]"
+- Statement (location: (source ID: 31, lines: 20..21, bytes: 729..784), hits: 14) -> "priceFeedAddresses = [ethUsdPriceFeed, btcUsdPriceFeed]"
+- Line (location: (source ID: 31, lines: 22..23, bytes: 795..825), hits: 14) -> "vm.startBroadcast(deployerKey)"
+- Statement (location: (source ID: 31, lines: 22..23, bytes: 795..825), hits: 14) -> "vm.startBroadcast(deployerKey)"
+- Line (location: (source ID: 31, lines: 23..24, bytes: 835..894), hits: 14) -> "DecentralizedStableCoin dsc = new DecentralizedStableCoin()"
+- Statement (location: (source ID: 31, lines: 23..24, bytes: 835..894), hits: 14) -> "DecentralizedStableCoin dsc = new DecentralizedStableCoin()"
+- Statement (location: (source ID: 31, lines: 23..24, bytes: 865..894), hits: 14) -> "new DecentralizedStableCoin()"
+- Line (location: (source ID: 31, lines: 24..25, bytes: 904..986), hits: 14) -> "DSCEngine engine = new DSCEngine...riceFeedAddresses, address(dsc))"
+- Statement (location: (source ID: 31, lines: 24..25, bytes: 904..986), hits: 14) -> "DSCEngine engine = new DSCEngine...riceFeedAddresses, address(dsc))"
+- Statement (location: (source ID: 31, lines: 24..25, bytes: 923..986), hits: 14) -> "new DSCEngine(tokenAddresses, priceFeedAddresses, address(dsc))"
+- Line (location: (source ID: 31, lines: 26..27, bytes: 997..1035), hits: 14) -> "dsc.transferOwnership(address(engine))"
+- Statement (location: (source ID: 31, lines: 26..27, bytes: 997..1035), hits: 14) -> "dsc.transferOwnership(address(engine))"
+- Line (location: (source ID: 31, lines: 27..28, bytes: 1045..1063), hits: 14) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 31, lines: 27..28, bytes: 1045..1063), hits: 14) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 31, lines: 28..29, bytes: 1073..1101), hits: 14) -> "return (dsc, engine, config)"
+- Statement (location: (source ID: 31, lines: 28..29, bytes: 1073..1101), hits: 14) -> "return (dsc, engine, config)"
+
+script/HelperConfig.s.sol:
+- Line (location: (source ID: 32, lines: 24..31, bytes: 758..964), hits: 14) -> "constructor() {\n        if (bloc...teAnvilConfig();\n        }\n    }"
+- Function "constructor" (location: (source ID: 32, lines: 24..31, bytes: 758..964), hits: 14) -> "constructor() {\n        if (bloc...teAnvilConfig();\n        }\n    }"
+- Line (location: (source ID: 32, lines: 25..26, bytes: 786..811), hits: 14) -> "block.chainid == 11155111"
+- Statement (location: (source ID: 32, lines: 25..26, bytes: 786..811), hits: 14) -> "block.chainid == 11155111"
+- Branch (branch: 0, path: 0) (location: (source ID: 32, lines: 25..28, bytes: 813..881), hits: 0) -> "{\n            activeNetworkConfi...getSepoliaEthConfig();\n        }"
+- Branch (branch: 0, path: 1) (location: (source ID: 32, lines: 25..30, bytes: 782..958), hits: 14) -> "if (block.chainid == 11155111) {...OrCreateAnvilConfig();\n        }"
+- Line (location: (source ID: 32, lines: 26..27, bytes: 827..870), hits: 0) -> "activeNetworkConfig = getSepoliaEthConfig()"
+- Statement (location: (source ID: 32, lines: 26..27, bytes: 827..870), hits: 0) -> "activeNetworkConfig = getSepoliaEthConfig()"
+- Line (location: (source ID: 32, lines: 28..29, bytes: 901..947), hits: 14) -> "activeNetworkConfig = getOrCreateAnvilConfig()"
+- Statement (location: (source ID: 32, lines: 28..29, bytes: 901..947), hits: 14) -> "activeNetworkConfig = getOrCreateAnvilConfig()"
+- Line (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0) -> "function getSepoliaEthConfig() p..._PRIVATE_KEY\")\n        });\n    }"
+- Function "getSepoliaEthConfig" (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0) -> "function getSepoliaEthConfig() p..._PRIVATE_KEY\")\n        });\n    }"
+- Line (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0) -> "return NetworkConfig({\n         ...SEPOLIA_PRIVATE_KEY\")\n        })"
+- Statement (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0) -> "return NetworkConfig({\n         ...SEPOLIA_PRIVATE_KEY\")\n        })"
+- Line (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14) -> "function getOrCreateAnvilConfig(...AULT_ANVIL_KEY\n        });\n    }"
+- Function "getOrCreateAnvilConfig" (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14) -> "function getOrCreateAnvilConfig(...AULT_ANVIL_KEY\n        });\n    }"
+- Line (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14) -> "activeNetworkConfig.ethUsdPriceFeed != address(0)"
+- Statement (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14) -> "activeNetworkConfig.ethUsdPriceFeed != address(0)"
+- Branch (branch: 1, path: 0) (location: (source ID: 32, lines: 43..46, bytes: 1566..1617), hits: 0) -> "{\n            return activeNetworkConfig;\n        }"
+- Line (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0) -> "return activeNetworkConfig"
+- Statement (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0) -> "return activeNetworkConfig"
+- Line (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14) -> "vm.startBroadcast()"
+- Statement (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14) -> "vm.startBroadcast()"
+- Line (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14) -> "MockV3Aggregator ethUsdPriceFeed...regator(DECIMALS, ETH_USD_PRICE)"
+- Statement (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14) -> "MockV3Aggregator ethUsdPriceFeed...regator(DECIMALS, ETH_USD_PRICE)"
+- Statement (location: (source ID: 32, lines: 48..49, bytes: 1691..1736), hits: 14) -> "new MockV3Aggregator(DECIMALS, ETH_USD_PRICE)"
+- Line (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14) -> "ERC20Mock wethMock = new ERC20Mo...TH\", \"wETH\", msg.sender, 1000e8)"
+- Statement (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14) -> "ERC20Mock wethMock = new ERC20Mo...TH\", \"wETH\", msg.sender, 1000e8)"
+- Statement (location: (source ID: 32, lines: 49..50, bytes: 1767..1816), hits: 14) -> "new ERC20Mock(\"wETH\", \"wETH\", msg.sender, 1000e8)"
+- Line (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14) -> "MockV3Aggregator btcUsdPriceFeed...regator(DECIMALS, BTC_USD_PRICE)"
+- Statement (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14) -> "MockV3Aggregator btcUsdPriceFeed...regator(DECIMALS, BTC_USD_PRICE)"
+- Statement (location: (source ID: 32, lines: 51..52, bytes: 1862..1907), hits: 14) -> "new MockV3Aggregator(DECIMALS, BTC_USD_PRICE)"
+- Line (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14) -> "ERC20Mock wbtcMock = new ERC20Mo...TC\", \"wBTC\", msg.sender, 1000e8)"
+- Statement (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14) -> "ERC20Mock wbtcMock = new ERC20Mo...TC\", \"wBTC\", msg.sender, 1000e8)"
+- Statement (location: (source ID: 32, lines: 52..53, bytes: 1938..1987), hits: 14) -> "new ERC20Mock(\"wBTC\", \"wBTC\", msg.sender, 1000e8)"
+- Line (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14) -> "vm.stopBroadcast()"
+- Statement (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14) -> "vm.stopBroadcast()"
+- Line (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14) -> "return NetworkConfig({\n         ...ey: DEFAULT_ANVIL_KEY\n        })"
+- Statement (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14) -> "return NetworkConfig({\n         ...ey: DEFAULT_ANVIL_KEY\n        })"
+
+src/DSCEngine.sol:
+- Line (location: (source ID: 33, lines: 91..95, bytes: 3407..3500), hits: 1) -> "modifier mustBeAboveZero(uint256...veZero(amount);\n        _;\n    }"
+- Function "mustBeAboveZero" (location: (source ID: 33, lines: 91..95, bytes: 3407..3500), hits: 1) -> "modifier mustBeAboveZero(uint256...veZero(amount);\n        _;\n    }"
+- Line (location: (source ID: 33, lines: 92..93, bytes: 3458..3482), hits: 1) -> "_mustBeAboveZero(amount)"
+- Statement (location: (source ID: 33, lines: 92..93, bytes: 3458..3482), hits: 1) -> "_mustBeAboveZero(amount)"
+- Line (location: (source ID: 33, lines: 96..101, bytes: 3506..3661), hits: 10) -> "modifier isAllowedToken(address ...edToken(token);\n        _;\n    }"
+- Function "isAllowedToken" (location: (source ID: 33, lines: 96..101, bytes: 3506..3661), hits: 10) -> "modifier isAllowedToken(address ...edToken(token);\n        _;\n    }"
+- Line (location: (source ID: 33, lines: 98..99, bytes: 3621..3643), hits: 10) -> "_isAllowedToken(token)"
+- Statement (location: (source ID: 33, lines: 98..99, bytes: 3621..3643), hits: 10) -> "_isAllowedToken(token)"
+- Line (location: (source ID: 33, lines: 105..118, bytes: 3748..4502), hits: 15) -> "constructor(address[] memory tok...zedStableCoin(dscAddress);\n    }"
+- Function "constructor" (location: (source ID: 33, lines: 105..118, bytes: 3748..4502), hits: 15) -> "constructor(address[] memory tok...zedStableCoin(dscAddress);\n    }"
+- Line (location: (source ID: 33, lines: 107..108, bytes: 3955..4006), hits: 15) -> "tokenAddressess.length != priceFeedAddresses.length"
+- Statement (location: (source ID: 33, lines: 107..108, bytes: 3955..4006), hits: 15) -> "tokenAddressess.length != priceFeedAddresses.length"
+- Branch (branch: 0, path: 0) (location: (source ID: 33, lines: 107..110, bytes: 4008..4104), hits: 1) -> "{\n            revert DSCEngine__...sesMustBeSameLength();\n        }"
+- Line (location: (source ID: 33, lines: 108..109, bytes: 4022..4093), hits: 1) -> "revert DSCEngine__TokenAddresses...eFeedAddressesMustBeSameLength()"
+- Statement (location: (source ID: 33, lines: 108..109, bytes: 4022..4093), hits: 1) -> "revert DSCEngine__TokenAddresses...eFeedAddressesMustBeSameLength()"
+- Line (location: (source ID: 33, lines: 112..113, bytes: 4259..4272), hits: 14) -> "uint256 i = 0"
+- Statement (location: (source ID: 33, lines: 112..113, bytes: 4259..4272), hits: 14) -> "uint256 i = 0"
+- Statement (location: (source ID: 33, lines: 112..113, bytes: 4274..4300), hits: 42) -> "i < tokenAddressess.length"
+- Statement (location: (source ID: 33, lines: 112..113, bytes: 4302..4305), hits: 28) -> "i++"
+- Line (location: (source ID: 33, lines: 113..114, bytes: 4321..4376), hits: 28) -> "sPriceFeeds[tokenAddressess[i]] = priceFeedAddresses[i]"
+- Statement (location: (source ID: 33, lines: 113..114, bytes: 4321..4376), hits: 28) -> "sPriceFeeds[tokenAddressess[i]] = priceFeedAddresses[i]"
+- Line (location: (source ID: 33, lines: 114..115, bytes: 4390..4432), hits: 28) -> "sCollateralTokens.push(tokenAddressess[i])"
+- Statement (location: (source ID: 33, lines: 114..115, bytes: 4390..4432), hits: 28) -> "sCollateralTokens.push(tokenAddressess[i])"
+- Line (location: (source ID: 33, lines: 116..117, bytes: 4452..4495), hits: 14) -> "I_DSC = DecentralizedStableCoin(dscAddress)"
+- Statement (location: (source ID: 33, lines: 116..117, bytes: 4452..4495), hits: 14) -> "I_DSC = DecentralizedStableCoin(dscAddress)"
+- Line (location: (source ID: 33, lines: 131..139, bytes: 5210..5479), hits: 7) -> "function depositCollateralAndMin... mintDsc(amountDscToMint);\n    }"
+- Function "depositCollateralAndMintDsc" (location: (source ID: 33, lines: 131..139, bytes: 5210..5479), hits: 7) -> "function depositCollateralAndMin... mintDsc(amountDscToMint);\n    }"
+- Line (location: (source ID: 33, lines: 136..137, bytes: 5379..5438), hits: 7) -> "depositCollateral(tokenCollateralAddress, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 136..137, bytes: 5379..5438), hits: 7) -> "depositCollateral(tokenCollateralAddress, amountCollateral)"
+- Line (location: (source ID: 33, lines: 137..138, bytes: 5448..5472), hits: 7) -> "mintDsc(amountDscToMint)"
+- Statement (location: (source ID: 33, lines: 137..138, bytes: 5448..5472), hits: 7) -> "mintDsc(amountDscToMint)"
+- Line (location: (source ID: 33, lines: 145..161, bytes: 5714..6428), hits: 4) -> "function depositCollateral(addre...ransferFailed();\n        }\n    }"
+- Function "depositCollateral" (location: (source ID: 33, lines: 145..161, bytes: 5714..6428), hits: 4) -> "function depositCollateral(addre...ransferFailed();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 152..153, bytes: 5986..6062), hits: 9) -> "sCollateralDeposited[msg.sender]...eralAddress] += amountCollateral"
+- Statement (location: (source ID: 33, lines: 152..153, bytes: 5986..6062), hits: 9) -> "sCollateralDeposited[msg.sender]...eralAddress] += amountCollateral"
+- Line (location: (source ID: 33, lines: 153..154, bytes: 6072..6150), hits: 9) -> "emit CollateralDeposited(msg.sen...ateralAddress, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 153..154, bytes: 6072..6150), hits: 9) -> "emit CollateralDeposited(msg.sen...ateralAddress, amountCollateral)"
+- Line (location: (source ID: 33, lines: 156..157, bytes: 6236..6339), hits: 9) -> "bool success = IERC20(tokenColla...address(this), amountCollateral)"
+- Statement (location: (source ID: 33, lines: 156..157, bytes: 6236..6339), hits: 9) -> "bool success = IERC20(tokenColla...address(this), amountCollateral)"
+- Statement (location: (source ID: 33, lines: 156..157, bytes: 6251..6339), hits: 9) -> "IERC20(tokenCollateralAddress).t...address(this), amountCollateral)"
+- Line (location: (source ID: 33, lines: 157..158, bytes: 6353..6361), hits: 9) -> "!success"
+- Statement (location: (source ID: 33, lines: 157..158, bytes: 6353..6361), hits: 9) -> "!success"
+- Branch (branch: 1, path: 0) (location: (source ID: 33, lines: 157..160, bytes: 6363..6422), hits: 0) -> "{\n            revert DSCEngine__TransferFailed();\n        }"
+- Line (location: (source ID: 33, lines: 158..159, bytes: 6377..6411), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Statement (location: (source ID: 33, lines: 158..159, bytes: 6377..6411), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Line (location: (source ID: 33, lines: 169..175, bytes: 6738..6983), hits: 1) -> "function redeemCollateralForDsc(...ddress, amountCollateral);\n    }"
+- Function "redeemCollateralForDsc" (location: (source ID: 33, lines: 169..175, bytes: 6738..6983), hits: 1) -> "function redeemCollateralForDsc(...ddress, amountCollateral);\n    }"
+- Line (location: (source ID: 33, lines: 172..173, bytes: 6884..6908), hits: 1) -> "burnDsc(amountDscToBurn)"
+- Statement (location: (source ID: 33, lines: 172..173, bytes: 6884..6908), hits: 1) -> "burnDsc(amountDscToBurn)"
+- Line (location: (source ID: 33, lines: 173..174, bytes: 6918..6976), hits: 1) -> "redeemCollateral(tokencollateralAddress, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 173..174, bytes: 6918..6976), hits: 1) -> "redeemCollateral(tokencollateralAddress, amountCollateral)"
+- Line (location: (source ID: 33, lines: 176..184, bytes: 6989..7306), hits: 2) -> "function redeemCollateral(addres...actorIsBroken(msg.sender);\n    }"
+- Function "redeemCollateral" (location: (source ID: 33, lines: 176..184, bytes: 6989..7306), hits: 2) -> "function redeemCollateral(addres...actorIsBroken(msg.sender);\n    }"
+- Line (location: (source ID: 33, lines: 181..182, bytes: 7165..7248), hits: 3) -> "_redeemCollateral(msg.sender, ms...ateralAddress, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 181..182, bytes: 7165..7248), hits: 3) -> "_redeemCollateral(msg.sender, ms...ateralAddress, amountCollateral)"
+- Line (location: (source ID: 33, lines: 182..183, bytes: 7258..7299), hits: 3) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Statement (location: (source ID: 33, lines: 182..183, bytes: 7258..7299), hits: 3) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Line (location: (source ID: 33, lines: 189..199, bytes: 7452..7845), hits: 0) -> "function mintDsc(uint256 amountD...e__MintFailed();\n        }\n    }"
+- Function "mintDsc" (location: (source ID: 33, lines: 189..199, bytes: 7452..7845), hits: 0) -> "function mintDsc(uint256 amountD...e__MintFailed();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 191..192, bytes: 7605..7646), hits: 7) -> "sDscMinted[msg.sender] += amountDscToMint"
+- Statement (location: (source ID: 33, lines: 191..192, bytes: 7605..7646), hits: 7) -> "sDscMinted[msg.sender] += amountDscToMint"
+- Line (location: (source ID: 33, lines: 192..193, bytes: 7656..7697), hits: 7) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Statement (location: (source ID: 33, lines: 192..193, bytes: 7656..7697), hits: 7) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Line (location: (source ID: 33, lines: 194..195, bytes: 7708..7761), hits: 7) -> "bool minted = I_DSC.mint(msg.sender, amountDscToMint)"
+- Statement (location: (source ID: 33, lines: 194..195, bytes: 7708..7761), hits: 7) -> "bool minted = I_DSC.mint(msg.sender, amountDscToMint)"
+- Statement (location: (source ID: 33, lines: 194..195, bytes: 7722..7761), hits: 7) -> "I_DSC.mint(msg.sender, amountDscToMint)"
+- Line (location: (source ID: 33, lines: 195..196, bytes: 7775..7782), hits: 7) -> "!minted"
+- Statement (location: (source ID: 33, lines: 195..196, bytes: 7775..7782), hits: 7) -> "!minted"
+- Branch (branch: 2, path: 0) (location: (source ID: 33, lines: 195..198, bytes: 7784..7839), hits: 0) -> "{\n            revert DSCEngine__MintFailed();\n        }"
+- Line (location: (source ID: 33, lines: 196..197, bytes: 7798..7828), hits: 0) -> "revert DSCEngine__MintFailed()"
+- Statement (location: (source ID: 33, lines: 196..197, bytes: 7798..7828), hits: 0) -> "revert DSCEngine__MintFailed()"
+- Line (location: (source ID: 33, lines: 200..204, bytes: 7851..8067), hits: 1) -> "function burnDsc(uint256 amount)...this check will ever fail.\n    }"
+- Function "burnDsc" (location: (source ID: 33, lines: 200..204, bytes: 7851..8067), hits: 1) -> "function burnDsc(uint256 amount)...this check will ever fail.\n    }"
+- Line (location: (source ID: 33, lines: 201..202, bytes: 7925..7965), hits: 2) -> "_burnDsc(msg.sender, msg.sender, amount)"
+- Statement (location: (source ID: 33, lines: 201..202, bytes: 7925..7965), hits: 2) -> "_burnDsc(msg.sender, msg.sender, amount)"
+- Line (location: (source ID: 33, lines: 202..203, bytes: 7975..8016), hits: 2) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Statement (location: (source ID: 33, lines: 202..203, bytes: 7975..8016), hits: 2) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Line (location: (source ID: 33, lines: 221..242, bytes: 9117..10103), hits: 1) -> "function liquidate(address colla...actorIsBroken(msg.sender);\n    }"
+- Function "liquidate" (location: (source ID: 33, lines: 221..242, bytes: 9117..10103), hits: 1) -> "function liquidate(address colla...actorIsBroken(msg.sender);\n    }"
+- Line (location: (source ID: 33, lines: 222..223, bytes: 9252..9306), hits: 1) -> "uint256 startingUserHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 222..223, bytes: 9252..9306), hits: 1) -> "uint256 startingUserHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 222..223, bytes: 9287..9306), hits: 1) -> "_healthFactor(user)"
+- Line (location: (source ID: 33, lines: 223..224, bytes: 9320..9365), hits: 1) -> "startingUserHealthFactor >= MIN_HEALTH_FACTOR"
+- Statement (location: (source ID: 33, lines: 223..224, bytes: 9320..9365), hits: 1) -> "startingUserHealthFactor >= MIN_HEALTH_FACTOR"
+- Branch (branch: 3, path: 0) (location: (source ID: 33, lines: 223..226, bytes: 9367..9426), hits: 1) -> "{\n            revert DSCEngine__HealthFactorOk();\n        }"
+- Line (location: (source ID: 33, lines: 224..225, bytes: 9381..9415), hits: 1) -> "revert DSCEngine__HealthFactorOk()"
+- Statement (location: (source ID: 33, lines: 224..225, bytes: 9381..9415), hits: 1) -> "revert DSCEngine__HealthFactorOk()"
+- Line (location: (source ID: 33, lines: 227..228, bytes: 9436..9519), hits: 0) -> "uint256 tokenAmountFromDebtCover...FromUsd(collateral, debtToCover)"
+- Statement (location: (source ID: 33, lines: 227..228, bytes: 9436..9519), hits: 0) -> "uint256 tokenAmountFromDebtCover...FromUsd(collateral, debtToCover)"
+- Statement (location: (source ID: 33, lines: 227..228, bytes: 9473..9519), hits: 0) -> "getTokenAmountFromUsd(collateral, debtToCover)"
+- Line (location: (source ID: 33, lines: 229..230, bytes: 9530..9628), hits: 0) -> "uint256 bonusCollateral = (token...N_BONUS) / LIQUIDATION_PRECISION"
+- Statement (location: (source ID: 33, lines: 229..230, bytes: 9530..9628), hits: 0) -> "uint256 bonusCollateral = (token...N_BONUS) / LIQUIDATION_PRECISION"
+- Statement (location: (source ID: 33, lines: 229..230, bytes: 9556..9628), hits: 0) -> "(tokenAmountFromDebtCovered * LI...N_BONUS) / LIQUIDATION_PRECISION"
+- Line (location: (source ID: 33, lines: 231..232, bytes: 9639..9717), hits: 0) -> "uint256 totalCollateralToRedeem ...romDebtCovered + bonusCollateral"
+- Statement (location: (source ID: 33, lines: 231..232, bytes: 9639..9717), hits: 0) -> "uint256 totalCollateralToRedeem ...romDebtCovered + bonusCollateral"
+- Statement (location: (source ID: 33, lines: 231..232, bytes: 9673..9717), hits: 0) -> "tokenAmountFromDebtCovered + bonusCollateral"
+- Line (location: (source ID: 33, lines: 233..234, bytes: 9728..9767), hits: 0) -> "_burnDsc(user, msg.sender, debtToCover)"
+- Statement (location: (source ID: 33, lines: 233..234, bytes: 9728..9767), hits: 0) -> "_burnDsc(user, msg.sender, debtToCover)"
+- Line (location: (source ID: 33, lines: 234..235, bytes: 9777..9849), hits: 0) -> "_redeemCollateral(user, msg.send...ateral, totalCollateralToRedeem)"
+- Statement (location: (source ID: 33, lines: 234..235, bytes: 9777..9849), hits: 0) -> "_redeemCollateral(user, msg.send...ateral, totalCollateralToRedeem)"
+- Line (location: (source ID: 33, lines: 236..237, bytes: 9860..9912), hits: 0) -> "uint256 endingUserHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 236..237, bytes: 9860..9912), hits: 0) -> "uint256 endingUserHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 236..237, bytes: 9893..9912), hits: 0) -> "_healthFactor(user)"
+- Line (location: (source ID: 33, lines: 237..238, bytes: 9926..9976), hits: 0) -> "endingUserHealthFactor <= startingUserHealthFactor"
+- Statement (location: (source ID: 33, lines: 237..238, bytes: 9926..9976), hits: 0) -> "endingUserHealthFactor <= startingUserHealthFactor"
+- Branch (branch: 4, path: 0) (location: (source ID: 33, lines: 237..240, bytes: 9978..10046), hits: 0) -> "{\n            revert DSCEngine__...thFactorNotImproved();\n        }"
+- Line (location: (source ID: 33, lines: 238..239, bytes: 9992..10035), hits: 0) -> "revert DSCEngine__HealthFactorNotImproved()"
+- Statement (location: (source ID: 33, lines: 238..239, bytes: 9992..10035), hits: 0) -> "revert DSCEngine__HealthFactorNotImproved()"
+- Line (location: (source ID: 33, lines: 240..241, bytes: 10055..10096), hits: 0) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Statement (location: (source ID: 33, lines: 240..241, bytes: 10055..10096), hits: 0) -> "_revertIfHealthFactorIsBroken(msg.sender)"
+- Line (location: (source ID: 33, lines: 248..253, bytes: 10299..10450), hits: 24) -> "function _mustBeAboveZero(uint25...stBeAboveZero();\n        }\n    }"
+- Function "_mustBeAboveZero" (location: (source ID: 33, lines: 248..253, bytes: 10299..10450), hits: 24) -> "function _mustBeAboveZero(uint25...stBeAboveZero();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 249..250, bytes: 10370..10382), hits: 24) -> "_amount <= 0"
+- Statement (location: (source ID: 33, lines: 249..250, bytes: 10370..10382), hits: 24) -> "_amount <= 0"
+- Branch (branch: 5, path: 0) (location: (source ID: 33, lines: 249..252, bytes: 10384..10444), hits: 1) -> "{\n            revert DSCEngine__MustBeAboveZero();\n        }"
+- Line (location: (source ID: 33, lines: 250..251, bytes: 10398..10433), hits: 1) -> "revert DSCEngine__MustBeAboveZero()"
+- Statement (location: (source ID: 33, lines: 250..251, bytes: 10398..10433), hits: 1) -> "revert DSCEngine__MustBeAboveZero()"
+- Line (location: (source ID: 33, lines: 254..259, bytes: 10456..10624), hits: 10) -> "function _isAllowedToken(address...tAllowedToken();\n        }\n    }"
+- Function "_isAllowedToken" (location: (source ID: 33, lines: 254..259, bytes: 10456..10624), hits: 10) -> "function _isAllowedToken(address...tAllowedToken();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 255..256, bytes: 10524..10556), hits: 10) -> "sPriceFeeds[token] == address(0)"
+- Statement (location: (source ID: 33, lines: 255..256, bytes: 10524..10556), hits: 10) -> "sPriceFeeds[token] == address(0)"
+- Branch (branch: 6, path: 0) (location: (source ID: 33, lines: 255..258, bytes: 10558..10618), hits: 1) -> "{\n            revert DSCEngine__NotAllowedToken();\n        }"
+- Line (location: (source ID: 33, lines: 256..257, bytes: 10572..10607), hits: 1) -> "revert DSCEngine__NotAllowedToken()"
+- Statement (location: (source ID: 33, lines: 256..257, bytes: 10572..10607), hits: 1) -> "revert DSCEngine__NotAllowedToken()"
+- Line (location: (source ID: 33, lines: 262..268, bytes: 10750..10994), hits: 12) -> "function _revertIfHealthFactorIs...sHealthFactor();\n        }\n    }"
+- Function "_revertIfHealthFactorIsBroken" (location: (source ID: 33, lines: 262..268, bytes: 10750..10994), hits: 12) -> "function _revertIfHealthFactorIs...sHealthFactor();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 263..264, bytes: 10827..10873), hits: 12) -> "uint256 userHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 263..264, bytes: 10827..10873), hits: 12) -> "uint256 userHealthFactor = _healthFactor(user)"
+- Statement (location: (source ID: 33, lines: 263..264, bytes: 10854..10873), hits: 12) -> "_healthFactor(user)"
+- Line (location: (source ID: 33, lines: 264..265, bytes: 10887..10923), hits: 12) -> "userHealthFactor < MIN_HEALTH_FACTOR"
+- Statement (location: (source ID: 33, lines: 264..265, bytes: 10887..10923), hits: 12) -> "userHealthFactor < MIN_HEALTH_FACTOR"
+- Branch (branch: 7, path: 0) (location: (source ID: 33, lines: 264..267, bytes: 10925..10988), hits: 1) -> "{\n            revert DSCEngine__BreaksHealthFactor();\n        }"
+- Line (location: (source ID: 33, lines: 265..266, bytes: 10939..10977), hits: 1) -> "revert DSCEngine__BreaksHealthFactor()"
+- Statement (location: (source ID: 33, lines: 265..266, bytes: 10939..10977), hits: 1) -> "revert DSCEngine__BreaksHealthFactor()"
+- Line (location: (source ID: 33, lines: 273..278, bytes: 11128..11497), hits: 13) -> "function _healthFactor(address u...ECISION) / totalDscMinted;\n    }"
+- Function "_healthFactor" (location: (source ID: 33, lines: 273..278, bytes: 11128..11497), hits: 13) -> "function _healthFactor(address u...ECISION) / totalDscMinted;\n    }"
+- Line (location: (source ID: 33, lines: 274..275, bytes: 11206..11291), hits: 13) -> "(uint256 totalDscMinted, uint256...) = _getAccountInformation(user)"
+- Statement (location: (source ID: 33, lines: 274..275, bytes: 11206..11291), hits: 13) -> "(uint256 totalDscMinted, uint256...) = _getAccountInformation(user)"
+- Statement (location: (source ID: 33, lines: 274..275, bytes: 11263..11291), hits: 13) -> "_getAccountInformation(user)"
+- Line (location: (source ID: 33, lines: 275..276, bytes: 11301..11412), hits: 13) -> "uint256 collateralAdjustedForThr...RESHOLD) / LIQUIDATION_PRECISION"
+- Statement (location: (source ID: 33, lines: 275..276, bytes: 11301..11412), hits: 13) -> "uint256 collateralAdjustedForThr...RESHOLD) / LIQUIDATION_PRECISION"
+- Statement (location: (source ID: 33, lines: 275..276, bytes: 11342..11412), hits: 13) -> "(collateralValueInUsd * LIQUIDAT...RESHOLD) / LIQUIDATION_PRECISION"
+- Line (location: (source ID: 33, lines: 276..277, bytes: 11422..11490), hits: 13) -> "return (collateralAdjustedForThr...ld * PRECISION) / totalDscMinted"
+- Statement (location: (source ID: 33, lines: 276..277, bytes: 11422..11490), hits: 13) -> "return (collateralAdjustedForThr...ld * PRECISION) / totalDscMinted"
+- Statement (location: (source ID: 33, lines: 276..277, bytes: 11429..11490), hits: 13) -> "(collateralAdjustedForThreshold * PRECISION) / totalDscMinted"
+- Line (location: (source ID: 33, lines: 281..289, bytes: 11697..11961), hits: 18) -> "function _getAccountInformation(...ountCollateralValue(user);\n    }"
+- Function "_getAccountInformation" (location: (source ID: 33, lines: 281..289, bytes: 11697..11961), hits: 18) -> "function _getAccountInformation(...ountCollateralValue(user);\n    }"
+- Line (location: (source ID: 33, lines: 286..287, bytes: 11857..11890), hits: 18) -> "totalDscMinted = sDscMinted[user]"
+- Statement (location: (source ID: 33, lines: 286..287, bytes: 11857..11890), hits: 18) -> "totalDscMinted = sDscMinted[user]"
+- Line (location: (source ID: 33, lines: 287..288, bytes: 11900..11954), hits: 18) -> "collateralValueInUsd = getAccountCollateralValue(user)"
+- Statement (location: (source ID: 33, lines: 287..288, bytes: 11900..11954), hits: 18) -> "collateralValueInUsd = getAccountCollateralValue(user)"
+- Line (location: (source ID: 33, lines: 290..299, bytes: 11967..12427), hits: 3) -> "function _redeemCollateral(addre...ransferFailed();\n        }\n    }"
+- Function "_redeemCollateral" (location: (source ID: 33, lines: 290..299, bytes: 11967..12427), hits: 3) -> "function _redeemCollateral(addre...ransferFailed();\n        }\n    }"
+- Line (location: (source ID: 33, lines: 291..292, bytes: 12096..12166), hits: 3) -> "sCollateralDeposited[from][token...eralAddress] -= amountCollateral"
+- Statement (location: (source ID: 33, lines: 291..292, bytes: 12096..12166), hits: 3) -> "sCollateralDeposited[from][token...eralAddress] -= amountCollateral"
+- Line (location: (source ID: 33, lines: 292..293, bytes: 12176..12251), hits: 3) -> "emit CollateralRedeemed(from, to...ateralAddress, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 292..293, bytes: 12176..12251), hits: 3) -> "emit CollateralRedeemed(from, to...ateralAddress, amountCollateral)"
+- Line (location: (source ID: 33, lines: 294..295, bytes: 12262..12338), hits: 3) -> "bool success = IERC20(tokenColla...).transfer(to, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 294..295, bytes: 12262..12338), hits: 3) -> "bool success = IERC20(tokenColla...).transfer(to, amountCollateral)"
+- Statement (location: (source ID: 33, lines: 294..295, bytes: 12277..12338), hits: 3) -> "IERC20(tokenCollateralAddress).transfer(to, amountCollateral)"
+- Line (location: (source ID: 33, lines: 295..296, bytes: 12352..12360), hits: 3) -> "!success"
+- Statement (location: (source ID: 33, lines: 295..296, bytes: 12352..12360), hits: 3) -> "!success"
+- Branch (branch: 8, path: 0) (location: (source ID: 33, lines: 295..298, bytes: 12362..12421), hits: 0) -> "{\n            revert DSCEngine__TransferFailed();\n        }"
+- Line (location: (source ID: 33, lines: 296..297, bytes: 12376..12410), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Statement (location: (source ID: 33, lines: 296..297, bytes: 12376..12410), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Line (location: (source ID: 33, lines: 304..314, bytes: 12585..12936), hits: 2) -> "function _burnDsc(address onBeha...DSC.burn(amountDscToBurn);\n    }"
+- Function "_burnDsc" (location: (source ID: 33, lines: 304..314, bytes: 12585..12936), hits: 2) -> "function _burnDsc(address onBeha...DSC.burn(amountDscToBurn);\n    }"
+- Line (location: (source ID: 33, lines: 305..306, bytes: 12683..12724), hits: 2) -> "sDscMinted[onBehalfOf] -= amountDscToBurn"
+- Statement (location: (source ID: 33, lines: 305..306, bytes: 12683..12724), hits: 2) -> "sDscMinted[onBehalfOf] -= amountDscToBurn"
+- Line (location: (source ID: 33, lines: 307..308, bytes: 12735..12809), hits: 2) -> "bool success = I_DSC.transferFro... address(this), amountDscToBurn)"
+- Statement (location: (source ID: 33, lines: 307..308, bytes: 12735..12809), hits: 2) -> "bool success = I_DSC.transferFro... address(this), amountDscToBurn)"
+- Statement (location: (source ID: 33, lines: 307..308, bytes: 12750..12809), hits: 2) -> "I_DSC.transferFrom(dscFrom, address(this), amountDscToBurn)"
+- Line (location: (source ID: 33, lines: 308..309, bytes: 12823..12831), hits: 2) -> "!success"
+- Statement (location: (source ID: 33, lines: 308..309, bytes: 12823..12831), hits: 2) -> "!success"
+- Branch (branch: 9, path: 0) (location: (source ID: 33, lines: 308..311, bytes: 12833..12892), hits: 0) -> "{\n            revert DSCEngine__TransferFailed();\n        }"
+- Line (location: (source ID: 33, lines: 309..310, bytes: 12847..12881), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Statement (location: (source ID: 33, lines: 309..310, bytes: 12847..12881), hits: 0) -> "revert DSCEngine__TransferFailed()"
+- Line (location: (source ID: 33, lines: 312..313, bytes: 12902..12929), hits: 2) -> "I_DSC.burn(amountDscToBurn)"
+- Statement (location: (source ID: 33, lines: 312..313, bytes: 12902..12929), hits: 2) -> "I_DSC.burn(amountDscToBurn)"
+- Line (location: (source ID: 33, lines: 318..326, bytes: 13092..13504), hits: 0) -> "function getAccountCollateralVal...totalCollateralValueInUsd;\n    }"
+- Function "getAccountCollateralValue" (location: (source ID: 33, lines: 318..326, bytes: 13092..13504), hits: 0) -> "function getAccountCollateralVal...totalCollateralValueInUsd;\n    }"
+- Line (location: (source ID: 33, lines: 319..320, bytes: 13212..13225), hits: 18) -> "uint256 i = 0"
+- Statement (location: (source ID: 33, lines: 319..320, bytes: 13212..13225), hits: 18) -> "uint256 i = 0"
+- Statement (location: (source ID: 33, lines: 319..320, bytes: 13227..13255), hits: 54) -> "i < sCollateralTokens.length"
+- Statement (location: (source ID: 33, lines: 319..320, bytes: 13257..13260), hits: 36) -> "i++"
+- Line (location: (source ID: 33, lines: 320..321, bytes: 13276..13312), hits: 36) -> "address token = sCollateralTokens[i]"
+- Statement (location: (source ID: 33, lines: 320..321, bytes: 13276..13312), hits: 36) -> "address token = sCollateralTokens[i]"
+- Line (location: (source ID: 33, lines: 321..322, bytes: 13326..13376), hits: 36) -> "uint256 amount = sCollateralDeposited[user][token]"
+- Statement (location: (source ID: 33, lines: 321..322, bytes: 13326..13376), hits: 36) -> "uint256 amount = sCollateralDeposited[user][token]"
+- Line (location: (source ID: 33, lines: 322..323, bytes: 13390..13445), hits: 36) -> "totalCollateralValueInUsd += getUsdValue(token, amount)"
+- Statement (location: (source ID: 33, lines: 322..323, bytes: 13390..13445), hits: 36) -> "totalCollateralValueInUsd += getUsdValue(token, amount)"
+- Line (location: (source ID: 33, lines: 324..325, bytes: 13465..13497), hits: 0) -> "return totalCollateralValueInUsd"
+- Statement (location: (source ID: 33, lines: 324..325, bytes: 13465..13497), hits: 0) -> "return totalCollateralValueInUsd"
+- Line (location: (source ID: 33, lines: 327..335, bytes: 13510..14031), hits: 1) -> "function getUsdValue(address tok...ON) * amount) / PRECISION;\n    }"
+- Function "getUsdValue" (location: (source ID: 33, lines: 327..335, bytes: 13510..14031), hits: 1) -> "function getUsdValue(address tok...ON) * amount) / PRECISION;\n    }"
+- Line (location: (source ID: 33, lines: 328..329, bytes: 13602..13677), hits: 37) -> "AggregatorV3Interface priceFeed ...rV3Interface(sPriceFeeds[token])"
+- Statement (location: (source ID: 33, lines: 328..329, bytes: 13602..13677), hits: 37) -> "AggregatorV3Interface priceFeed ...rV3Interface(sPriceFeeds[token])"
+- Statement (location: (source ID: 33, lines: 328..329, bytes: 13636..13677), hits: 37) -> "AggregatorV3Interface(sPriceFeeds[token])"
+- Line (location: (source ID: 33, lines: 329..330, bytes: 13687..13736), hits: 37) -> "(, int256 price,,,) = priceFeed.latestRoundData()"
+- Statement (location: (source ID: 33, lines: 329..330, bytes: 13687..13736), hits: 37) -> "(, int256 price,,,) = priceFeed.latestRoundData()"
+- Statement (location: (source ID: 33, lines: 329..330, bytes: 13709..13736), hits: 37) -> "priceFeed.latestRoundData()"
+- Line (location: (source ID: 33, lines: 332..333, bytes: 13909..13944), hits: 37) -> "uint256 priceInUsd = uint256(price)"
+- Statement (location: (source ID: 33, lines: 332..333, bytes: 13909..13944), hits: 37) -> "uint256 priceInUsd = uint256(price)"
+- Line (location: (source ID: 33, lines: 333..334, bytes: 13954..14024), hits: 37) -> "return ((priceInUsd * ADDITIONAL...PRECISION) * amount) / PRECISION"
+- Statement (location: (source ID: 33, lines: 333..334, bytes: 13954..14024), hits: 37) -> "return ((priceInUsd * ADDITIONAL...PRECISION) * amount) / PRECISION"
+- Statement (location: (source ID: 33, lines: 333..334, bytes: 13961..14024), hits: 37) -> "((priceInUsd * ADDITIONAL_FEED_PRECISION) * amount) / PRECISION"
+- Line (location: (source ID: 33, lines: 336..343, bytes: 14037..14542), hits: 2) -> "function getTokenAmountFromUsd(a...DDITIONAL_FEED_PRECISION);\n    }"
+- Function "getTokenAmountFromUsd" (location: (source ID: 33, lines: 336..343, bytes: 14037..14542), hits: 2) -> "function getTokenAmountFromUsd(a...DDITIONAL_FEED_PRECISION);\n    }"
+- Line (location: (source ID: 33, lines: 337..338, bytes: 14146..14221), hits: 2) -> "AggregatorV3Interface priceFeed ...rV3Interface(sPriceFeeds[token])"
+- Statement (location: (source ID: 33, lines: 337..338, bytes: 14146..14221), hits: 2) -> "AggregatorV3Interface priceFeed ...rV3Interface(sPriceFeeds[token])"
+- Statement (location: (source ID: 33, lines: 337..338, bytes: 14180..14221), hits: 2) -> "AggregatorV3Interface(sPriceFeeds[token])"
+- Line (location: (source ID: 33, lines: 338..339, bytes: 14231..14280), hits: 2) -> "(, int256 price,,,) = priceFeed.latestRoundData()"
+- Statement (location: (source ID: 33, lines: 338..339, bytes: 14231..14280), hits: 2) -> "(, int256 price,,,) = priceFeed.latestRoundData()"
+- Statement (location: (source ID: 33, lines: 338..339, bytes: 14253..14280), hits: 2) -> "priceFeed.latestRoundData()"
+- Line (location: (source ID: 33, lines: 341..342, bytes: 14453..14535), hits: 2) -> "return (usdAmountInWei * PRECISI...ce) * ADDITIONAL_FEED_PRECISION)"
+- Statement (location: (source ID: 33, lines: 341..342, bytes: 14453..14535), hits: 2) -> "return (usdAmountInWei * PRECISI...ce) * ADDITIONAL_FEED_PRECISION)"
+- Statement (location: (source ID: 33, lines: 341..342, bytes: 14460..14535), hits: 2) -> "(usdAmountInWei * PRECISION) / (...ce) * ADDITIONAL_FEED_PRECISION)"
+- Line (location: (source ID: 33, lines: 344..347, bytes: 14548..14721), hits: 5) -> "function getAccountInformation(a...tAccountInformation(user);\n    }"
+- Function "getAccountInformation" (location: (source ID: 33, lines: 344..347, bytes: 14548..14721), hits: 5) -> "function getAccountInformation(a...tAccountInformation(user);\n    }"
+- Line (location: (source ID: 33, lines: 345..346, bytes: 14679..14714), hits: 5) -> "return _getAccountInformation(user)"
+- Statement (location: (source ID: 33, lines: 345..346, bytes: 14679..14714), hits: 5) -> "return _getAccountInformation(user)"
+- Statement (location: (source ID: 33, lines: 345..346, bytes: 14686..14714), hits: 5) -> "_getAccountInformation(user)"
+- Line (location: (source ID: 33, lines: 348..351, bytes: 14727..14880), hits: 3) -> "function getCollateralAmountDepo...ralDeposited[user][token];\n    }"
+- Function "getCollateralAmountDeposited" (location: (source ID: 33, lines: 348..351, bytes: 14727..14880), hits: 3) -> "function getCollateralAmountDepo...ralDeposited[user][token];\n    }"
+- Line (location: (source ID: 33, lines: 349..350, bytes: 14833..14873), hits: 3) -> "return sCollateralDeposited[user][token]"
+- Statement (location: (source ID: 33, lines: 349..350, bytes: 14833..14873), hits: 3) -> "return sCollateralDeposited[user][token]"
+
+src/DecentralizedStableCoin.sol:
+- Line (location: (source ID: 34, lines: 48..58, bytes: 1425..1783), hits: 2) -> "function burn(uint256 _amount) p...      super.burn(_amount);\n    }"
+- Function "burn" (location: (source ID: 34, lines: 48..58, bytes: 1425..1783), hits: 2) -> "function burn(uint256 _amount) p...      super.burn(_amount);\n    }"
+- Line (location: (source ID: 34, lines: 49..50, bytes: 1492..1531), hits: 2) -> "uint256 balance = balanceOf(msg.sender)"
+- Statement (location: (source ID: 34, lines: 49..50, bytes: 1492..1531), hits: 2) -> "uint256 balance = balanceOf(msg.sender)"
+- Statement (location: (source ID: 34, lines: 49..50, bytes: 1510..1531), hits: 2) -> "balanceOf(msg.sender)"
+- Line (location: (source ID: 34, lines: 50..51, bytes: 1545..1557), hits: 2) -> "_amount <= 0"
+- Statement (location: (source ID: 34, lines: 50..51, bytes: 1545..1557), hits: 2) -> "_amount <= 0"
+- Branch (branch: 0, path: 0) (location: (source ID: 34, lines: 50..53, bytes: 1559..1633), hits: 0) -> "{\n            revert Decentraliz...in__MustBeAboveZero();\n        }"
+- Line (location: (source ID: 34, lines: 51..52, bytes: 1573..1622), hits: 0) -> "revert DecentralizedStableCoin__MustBeAboveZero()"
+- Statement (location: (source ID: 34, lines: 51..52, bytes: 1573..1622), hits: 0) -> "revert DecentralizedStableCoin__MustBeAboveZero()"
+- Line (location: (source ID: 34, lines: 53..54, bytes: 1646..1663), hits: 2) -> "_amount > balance"
+- Statement (location: (source ID: 34, lines: 53..54, bytes: 1646..1663), hits: 2) -> "_amount > balance"
+- Branch (branch: 1, path: 0) (location: (source ID: 34, lines: 53..56, bytes: 1665..1748), hits: 0) -> "{\n            revert Decentraliz...mountExceedsBalance();\n        }"
+- Line (location: (source ID: 34, lines: 54..55, bytes: 1679..1737), hits: 0) -> "revert DecentralizedStableCoin__BurnAmountExceedsBalance()"
+- Statement (location: (source ID: 34, lines: 54..55, bytes: 1679..1737), hits: 0) -> "revert DecentralizedStableCoin__BurnAmountExceedsBalance()"
+- Line (location: (source ID: 34, lines: 56..57, bytes: 1757..1776), hits: 2) -> "super.burn(_amount)"
+- Statement (location: (source ID: 34, lines: 56..57, bytes: 1757..1776), hits: 2) -> "super.burn(_amount)"
+- Line (location: (source ID: 34, lines: 59..69, bytes: 1789..2130), hits: 7) -> "function mint(address _to, uint2...unt);\n        return true;\n    }"
+- Function "mint" (location: (source ID: 34, lines: 59..69, bytes: 1789..2130), hits: 7) -> "function mint(address _to, uint2...unt);\n        return true;\n    }"
+- Line (location: (source ID: 34, lines: 60..61, bytes: 1881..1898), hits: 7) -> "_to == address(0)"
+- Statement (location: (source ID: 34, lines: 60..61, bytes: 1881..1898), hits: 7) -> "_to == address(0)"
+- Branch (branch: 2, path: 0) (location: (source ID: 34, lines: 60..63, bytes: 1900..1973), hits: 0) -> "{\n            revert Decentraliz...oin__NotZeroAddress();\n        }"
+- Line (location: (source ID: 34, lines: 61..62, bytes: 1914..1962), hits: 0) -> "revert DecentralizedStableCoin__NotZeroAddress()"
+- Statement (location: (source ID: 34, lines: 61..62, bytes: 1914..1962), hits: 0) -> "revert DecentralizedStableCoin__NotZeroAddress()"
+- Line (location: (source ID: 34, lines: 63..64, bytes: 1986..1998), hits: 7) -> "_amount <= 0"
+- Statement (location: (source ID: 34, lines: 63..64, bytes: 1986..1998), hits: 7) -> "_amount <= 0"
+- Branch (branch: 3, path: 0) (location: (source ID: 34, lines: 63..66, bytes: 2000..2074), hits: 0) -> "{\n            revert Decentraliz...in__MustBeAboveZero();\n        }"
+- Line (location: (source ID: 34, lines: 64..65, bytes: 2014..2063), hits: 0) -> "revert DecentralizedStableCoin__MustBeAboveZero()"
+- Statement (location: (source ID: 34, lines: 64..65, bytes: 2014..2063), hits: 0) -> "revert DecentralizedStableCoin__MustBeAboveZero()"
+- Line (location: (source ID: 34, lines: 66..67, bytes: 2083..2102), hits: 7) -> "_mint(_to, _amount)"
+- Statement (location: (source ID: 34, lines: 66..67, bytes: 2083..2102), hits: 7) -> "_mint(_to, _amount)"
+- Line (location: (source ID: 34, lines: 67..68, bytes: 2112..2123), hits: 7) -> "return true"
+- Statement (location: (source ID: 34, lines: 67..68, bytes: 2112..2123), hits: 7) -> "return true"
+
+test/mocks/MockV3Aggregator.sol:
+- Line (location: (source ID: 36, lines: 25..29, bytes: 681..808), hits: 28) -> "constructor(uint8 _decimals, int...ateAnswer(_initialAnswer);\n    }"
+- Function "constructor" (location: (source ID: 36, lines: 25..29, bytes: 681..808), hits: 28) -> "constructor(uint8 _decimals, int...ateAnswer(_initialAnswer);\n    }"
+- Line (location: (source ID: 36, lines: 26..27, bytes: 743..763), hits: 28) -> "decimals = _decimals"
+- Statement (location: (source ID: 36, lines: 26..27, bytes: 743..763), hits: 28) -> "decimals = _decimals"
+- Line (location: (source ID: 36, lines: 27..28, bytes: 773..801), hits: 28) -> "updateAnswer(_initialAnswer)"
+- Statement (location: (source ID: 36, lines: 27..28, bytes: 773..801), hits: 28) -> "updateAnswer(_initialAnswer)"
+- Line (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28) -> "function updateAnswer(int256 _an...tRound] = block.timestamp;\n    }"
+- Function "updateAnswer" (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28) -> "function updateAnswer(int256 _an...tRound] = block.timestamp;\n    }"
+- Line (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28) -> "latestAnswer = _answer"
+- Statement (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28) -> "latestAnswer = _answer"
+- Line (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28) -> "latestTimestamp = block.timestamp"
+- Statement (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28) -> "latestTimestamp = block.timestamp"
+- Line (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28) -> "latestRound++"
+- Statement (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28) -> "latestRound++"
+- Line (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28) -> "getAnswer[latestRound] = _answer"
+- Statement (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28) -> "getAnswer[latestRound] = _answer"
+- Line (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28) -> "getTimestamp[latestRound] = block.timestamp"
+- Statement (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28) -> "getTimestamp[latestRound] = block.timestamp"
+- Line (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28) -> "getStartedAt[latestRound] = block.timestamp"
+- Statement (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28) -> "getStartedAt[latestRound] = block.timestamp"
+- Line (location: (source ID: 36, lines: 39..47, bytes: 1118..1470), hits: 0) -> "function updateRoundData(uint80 ...latestRound] = _startedAt;\n    }"
+- Function "updateRoundData" (location: (source ID: 36, lines: 39..47, bytes: 1118..1470), hits: 0) -> "function updateRoundData(uint80 ...latestRound] = _startedAt;\n    }"
+- Line (location: (source ID: 36, lines: 40..41, bytes: 1233..1255), hits: 0) -> "latestRound = _roundId"
+- Statement (location: (source ID: 36, lines: 40..41, bytes: 1233..1255), hits: 0) -> "latestRound = _roundId"
+- Line (location: (source ID: 36, lines: 41..42, bytes: 1265..1287), hits: 0) -> "latestAnswer = _answer"
+- Statement (location: (source ID: 36, lines: 41..42, bytes: 1265..1287), hits: 0) -> "latestAnswer = _answer"
+- Line (location: (source ID: 36, lines: 42..43, bytes: 1297..1325), hits: 0) -> "latestTimestamp = _timestamp"
+- Statement (location: (source ID: 36, lines: 42..43, bytes: 1297..1325), hits: 0) -> "latestTimestamp = _timestamp"
+- Line (location: (source ID: 36, lines: 43..44, bytes: 1335..1367), hits: 0) -> "getAnswer[latestRound] = _answer"
+- Statement (location: (source ID: 36, lines: 43..44, bytes: 1335..1367), hits: 0) -> "getAnswer[latestRound] = _answer"
+- Line (location: (source ID: 36, lines: 44..45, bytes: 1377..1415), hits: 0) -> "getTimestamp[latestRound] = _timestamp"
+- Statement (location: (source ID: 36, lines: 44..45, bytes: 1377..1415), hits: 0) -> "getTimestamp[latestRound] = _timestamp"
+- Line (location: (source ID: 36, lines: 45..46, bytes: 1425..1463), hits: 0) -> "getStartedAt[latestRound] = _startedAt"
+- Statement (location: (source ID: 36, lines: 45..46, bytes: 1425..1463), hits: 0) -> "getStartedAt[latestRound] = _startedAt"
+- Line (location: (source ID: 36, lines: 48..55, bytes: 1476..1772), hits: 0) -> "function getRoundData(uint80 _ro...tamp[_roundId], _roundId);\n    }"
+- Function "getRoundData" (location: (source ID: 36, lines: 48..55, bytes: 1476..1772), hits: 0) -> "function getRoundData(uint80 _ro...tamp[_roundId], _roundId);\n    }"
+- Line (location: (source ID: 36, lines: 53..54, bytes: 1669..1765), hits: 0) -> "return (_roundId, getAnswer[_rou...etTimestamp[_roundId], _roundId)"
+- Statement (location: (source ID: 36, lines: 53..54, bytes: 1669..1765), hits: 0) -> "return (_roundId, getAnswer[_rou...etTimestamp[_roundId], _roundId)"
+- Line (location: (source ID: 36, lines: 56..73, bytes: 1778..2523), hits: 39) -> "function latestRoundData()\n     ...80(latestRound)\n        );\n    }"
+- Function "latestRoundData" (location: (source ID: 36, lines: 56..73, bytes: 1778..2523), hits: 39) -> "function latestRoundData()\n     ...80(latestRound)\n        );\n    }"
+- Line (location: (source ID: 36, lines: 61..72, bytes: 1959..2516), hits: 39) -> "return (\n            // casting ...   uint80(latestRound)\n        )"
+- Statement (location: (source ID: 36, lines: 61..72, bytes: 1959..2516), hits: 39) -> "return (\n            // casting ...   uint80(latestRound)\n        )"
+- Line (location: (source ID: 36, lines: 74..77, bytes: 2529..2647), hits: 0) -> "function description() external ...sts/MockV3Aggregator.sol\";\n    }"
+- Function "description" (location: (source ID: 36, lines: 74..77, bytes: 2529..2647), hits: 0) -> "function description() external ...sts/MockV3Aggregator.sol\";\n    }"
+- Line (location: (source ID: 36, lines: 75..76, bytes: 2600..2640), hits: 0) -> "return \"v0.6/tests/MockV3Aggregator.sol\""
+- Statement (location: (source ID: 36, lines: 75..76, bytes: 2600..2640), hits: 0) -> "return \"v0.6/tests/MockV3Aggregator.sol\""
+
+Anchors for Contract "DeployDSC" (solc 0.8.30, source ID 31):
+-  runtime IC 126 -> Item 0: Line (location: (source ID: 31, lines: 14..30, bytes: 394..1108), hits: 14)
+-  runtime IC 126 -> Item 1: Function "run" (location: (source ID: 31, lines: 14..30, bytes: 394..1108), hits: 14)
+-  runtime IC 299 -> Item 2: Line (location: (source ID: 31, lines: 15..16, bytes: 487..527), hits: 14)
+-  runtime IC 299 -> Item 3: Statement (location: (source ID: 31, lines: 15..16, bytes: 487..527), hits: 14)
+-  runtime IC 300 -> Item 4: Statement (location: (source ID: 31, lines: 15..16, bytes: 509..527), hits: 14)
+-  runtime IC 340 -> Item 5: Line (location: (source ID: 31, lines: 16..18, bytes: 537..679), hits: 14)
+-  runtime IC 340 -> Item 6: Statement (location: (source ID: 31, lines: 16..18, bytes: 537..679), hits: 14)
+-  runtime IC 345 -> Item 7: Line (location: (source ID: 31, lines: 17..18, bytes: 651..679), hits: 14)
+-  runtime IC 345 -> Item 8: Statement (location: (source ID: 31, lines: 17..18, bytes: 651..679), hits: 14)
+-  runtime IC 464 -> Item 9: Line (location: (source ID: 31, lines: 19..20, bytes: 690..719), hits: 14)
+-  runtime IC 464 -> Item 10: Statement (location: (source ID: 31, lines: 19..20, bytes: 690..719), hits: 14)
+-  runtime IC 590 -> Item 11: Line (location: (source ID: 31, lines: 20..21, bytes: 729..784), hits: 14)
+-  runtime IC 590 -> Item 12: Statement (location: (source ID: 31, lines: 20..21, bytes: 729..784), hits: 14)
+-  runtime IC 737 -> Item 13: Line (location: (source ID: 31, lines: 22..23, bytes: 795..825), hits: 14)
+-  runtime IC 737 -> Item 14: Statement (location: (source ID: 31, lines: 22..23, bytes: 795..825), hits: 14)
+-  runtime IC 838 -> Item 15: Line (location: (source ID: 31, lines: 23..24, bytes: 835..894), hits: 14)
+-  runtime IC 838 -> Item 16: Statement (location: (source ID: 31, lines: 23..24, bytes: 835..894), hits: 14)
+-  runtime IC 839 -> Item 17: Statement (location: (source ID: 31, lines: 23..24, bytes: 865..894), hits: 14)
+-  runtime IC 879 -> Item 18: Line (location: (source ID: 31, lines: 24..25, bytes: 904..986), hits: 14)
+-  runtime IC 879 -> Item 19: Statement (location: (source ID: 31, lines: 24..25, bytes: 904..986), hits: 14)
+-  runtime IC 880 -> Item 20: Statement (location: (source ID: 31, lines: 24..25, bytes: 923..986), hits: 14)
+-  runtime IC 937 -> Item 21: Line (location: (source ID: 31, lines: 26..27, bytes: 997..1035), hits: 14)
+-  runtime IC 937 -> Item 22: Statement (location: (source ID: 31, lines: 26..27, bytes: 997..1035), hits: 14)
+-  runtime IC 1060 -> Item 23: Line (location: (source ID: 31, lines: 27..28, bytes: 1045..1063), hits: 14)
+-  runtime IC 1060 -> Item 24: Statement (location: (source ID: 31, lines: 27..28, bytes: 1045..1063), hits: 14)
+-  runtime IC 1150 -> Item 25: Line (location: (source ID: 31, lines: 28..29, bytes: 1073..1101), hits: 14)
+-  runtime IC 1150 -> Item 26: Statement (location: (source ID: 31, lines: 28..29, bytes: 1073..1101), hits: 14)
+
+Anchors for Contract "MockV3Aggregator" (solc 0.8.30, source ID 36):
+- creation IC 5 -> Item 325: Line (location: (source ID: 36, lines: 25..29, bytes: 681..808), hits: 28)
+- creation IC 5 -> Item 326: Function "constructor" (location: (source ID: 36, lines: 25..29, bytes: 681..808), hits: 28)
+- creation IC 50 -> Item 327: Line (location: (source ID: 36, lines: 26..27, bytes: 743..763), hits: 28)
+- creation IC 50 -> Item 328: Statement (location: (source ID: 36, lines: 26..27, bytes: 743..763), hits: 28)
+- creation IC 75 -> Item 329: Line (location: (source ID: 36, lines: 27..28, bytes: 773..801), hits: 28)
+- creation IC 75 -> Item 330: Statement (location: (source ID: 36, lines: 27..28, bytes: 773..801), hits: 28)
+- creation IC 96 -> Item 331: Line (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28)
+- creation IC 96 -> Item 332: Function "updateAnswer" (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28)
+- creation IC 97 -> Item 333: Line (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28)
+- creation IC 97 -> Item 334: Statement (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28)
+- creation IC 104 -> Item 335: Line (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28)
+- creation IC 104 -> Item 336: Statement (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28)
+- creation IC 111 -> Item 337: Line (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28)
+- creation IC 111 -> Item 338: Statement (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28)
+- creation IC 134 -> Item 339: Line (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28)
+- creation IC 134 -> Item 340: Statement (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28)
+- creation IC 158 -> Item 341: Line (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28)
+- creation IC 158 -> Item 342: Statement (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28)
+- creation IC 182 -> Item 343: Line (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28)
+- creation IC 182 -> Item 344: Statement (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28)
+-  runtime IC 412 -> Item 331: Line (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28)
+-  runtime IC 412 -> Item 332: Function "updateAnswer" (location: (source ID: 36, lines: 30..38, bytes: 814..1112), hits: 28)
+-  runtime IC 924 -> Item 333: Line (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28)
+-  runtime IC 924 -> Item 334: Statement (location: (source ID: 36, lines: 31..32, bytes: 869..891), hits: 28)
+-  runtime IC 931 -> Item 335: Line (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28)
+-  runtime IC 931 -> Item 336: Statement (location: (source ID: 36, lines: 32..33, bytes: 901..934), hits: 28)
+-  runtime IC 938 -> Item 337: Line (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28)
+-  runtime IC 938 -> Item 338: Statement (location: (source ID: 36, lines: 33..34, bytes: 944..957), hits: 28)
+-  runtime IC 961 -> Item 339: Line (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28)
+-  runtime IC 961 -> Item 340: Statement (location: (source ID: 36, lines: 34..35, bytes: 967..999), hits: 28)
+-  runtime IC 985 -> Item 341: Line (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28)
+-  runtime IC 985 -> Item 342: Statement (location: (source ID: 36, lines: 35..36, bytes: 1009..1052), hits: 28)
+-  runtime IC 1009 -> Item 343: Line (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28)
+-  runtime IC 1009 -> Item 344: Statement (location: (source ID: 36, lines: 36..37, bytes: 1062..1105), hits: 28)
+-  runtime IC 212 -> Item 345: Line (location: (source ID: 36, lines: 39..47, bytes: 1118..1470), hits: 0)
+-  runtime IC 212 -> Item 346: Function "updateRoundData" (location: (source ID: 36, lines: 39..47, bytes: 1118..1470), hits: 0)
+-  runtime IC 618 -> Item 347: Line (location: (source ID: 36, lines: 40..41, bytes: 1233..1255), hits: 0)
+-  runtime IC 618 -> Item 348: Statement (location: (source ID: 36, lines: 40..41, bytes: 1233..1255), hits: 0)
+-  runtime IC 637 -> Item 349: Line (location: (source ID: 36, lines: 41..42, bytes: 1265..1287), hits: 0)
+-  runtime IC 637 -> Item 350: Statement (location: (source ID: 36, lines: 41..42, bytes: 1265..1287), hits: 0)
+-  runtime IC 644 -> Item 351: Line (location: (source ID: 36, lines: 42..43, bytes: 1297..1325), hits: 0)
+-  runtime IC 644 -> Item 352: Statement (location: (source ID: 36, lines: 42..43, bytes: 1297..1325), hits: 0)
+-  runtime IC 651 -> Item 353: Line (location: (source ID: 36, lines: 43..44, bytes: 1335..1367), hits: 0)
+-  runtime IC 651 -> Item 354: Statement (location: (source ID: 36, lines: 43..44, bytes: 1335..1367), hits: 0)
+-  runtime IC 675 -> Item 355: Line (location: (source ID: 36, lines: 44..45, bytes: 1377..1415), hits: 0)
+-  runtime IC 675 -> Item 356: Statement (location: (source ID: 36, lines: 44..45, bytes: 1377..1415), hits: 0)
+-  runtime IC 699 -> Item 357: Line (location: (source ID: 36, lines: 45..46, bytes: 1425..1463), hits: 0)
+-  runtime IC 699 -> Item 358: Statement (location: (source ID: 36, lines: 45..46, bytes: 1425..1463), hits: 0)
+-  runtime IC 360 -> Item 359: Line (location: (source ID: 36, lines: 48..55, bytes: 1476..1772), hits: 0)
+-  runtime IC 360 -> Item 360: Function "getRoundData" (location: (source ID: 36, lines: 48..55, bytes: 1476..1772), hits: 0)
+-  runtime IC 813 -> Item 361: Line (location: (source ID: 36, lines: 53..54, bytes: 1669..1765), hits: 0)
+-  runtime IC 813 -> Item 362: Statement (location: (source ID: 36, lines: 53..54, bytes: 1669..1765), hits: 0)
+-  runtime IC 536 -> Item 363: Line (location: (source ID: 36, lines: 56..73, bytes: 1778..2523), hits: 39)
+-  runtime IC 536 -> Item 364: Function "latestRoundData" (location: (source ID: 36, lines: 56..73, bytes: 1778..2523), hits: 39)
+-  runtime IC 1083 -> Item 365: Line (location: (source ID: 36, lines: 61..72, bytes: 1959..2516), hits: 39)
+-  runtime IC 1083 -> Item 366: Statement (location: (source ID: 36, lines: 61..72, bytes: 1959..2516), hits: 39)
+-  runtime IC 300 -> Item 367: Line (location: (source ID: 36, lines: 74..77, bytes: 2529..2647), hits: 0)
+-  runtime IC 300 -> Item 368: Function "description" (location: (source ID: 36, lines: 74..77, bytes: 2529..2647), hits: 0)
+-  runtime IC 743 -> Item 369: Line (location: (source ID: 36, lines: 75..76, bytes: 2600..2640), hits: 0)
+-  runtime IC 743 -> Item 370: Statement (location: (source ID: 36, lines: 75..76, bytes: 2600..2640), hits: 0)
+
+Anchors for Contract "HelperConfig" (solc 0.8.30, source ID 32):
+- creation IC 58 -> Item 27: Line (location: (source ID: 32, lines: 24..31, bytes: 758..964), hits: 14)
+- creation IC 58 -> Item 28: Function "constructor" (location: (source ID: 32, lines: 24..31, bytes: 758..964), hits: 14)
+- creation IC 70 -> Item 29: Line (location: (source ID: 32, lines: 25..26, bytes: 786..811), hits: 14)
+- creation IC 70 -> Item 30: Statement (location: (source ID: 32, lines: 25..26, bytes: 786..811), hits: 14)
+- creation IC 80 -> Item 31: Branch (branch: 0, path: 0) (location: (source ID: 32, lines: 25..28, bytes: 813..881), hits: 0)
+- creation IC 391 -> Item 32: Branch (branch: 0, path: 1) (location: (source ID: 32, lines: 25..30, bytes: 782..958), hits: 14)
+- creation IC 80 -> Item 33: Line (location: (source ID: 32, lines: 26..27, bytes: 827..870), hits: 0)
+- creation IC 80 -> Item 34: Statement (location: (source ID: 32, lines: 26..27, bytes: 827..870), hits: 0)
+- creation IC 392 -> Item 35: Line (location: (source ID: 32, lines: 28..29, bytes: 901..947), hits: 14)
+- creation IC 392 -> Item 36: Statement (location: (source ID: 32, lines: 28..29, bytes: 901..947), hits: 14)
+- creation IC 704 -> Item 37: Line (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0)
+- creation IC 704 -> Item 38: Function "getSepoliaEthConfig" (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0)
+- creation IC 713 -> Item 39: Line (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0)
+- creation IC 713 -> Item 40: Statement (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0)
+- creation IC 1061 -> Item 41: Line (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14)
+- creation IC 1061 -> Item 42: Function "getOrCreateAnvilConfig" (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14)
+- creation IC 1070 -> Item 43: Line (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14)
+- creation IC 1070 -> Item 44: Statement (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14)
+- creation IC 1156 -> Item 45: Branch (branch: 1, path: 0) (location: (source ID: 32, lines: 43..46, bytes: 1566..1617), hits: 0)
+- creation IC 1156 -> Item 46: Line (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0)
+- creation IC 1156 -> Item 47: Statement (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0)
+- creation IC 1546 -> Item 48: Line (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14)
+- creation IC 1546 -> Item 49: Statement (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14)
+- creation IC 1636 -> Item 50: Line (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14)
+- creation IC 1636 -> Item 51: Statement (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14)
+- creation IC 1645 -> Item 52: Statement (location: (source ID: 32, lines: 48..49, bytes: 1691..1736), hits: 14)
+- creation IC 1696 -> Item 53: Line (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14)
+- creation IC 1696 -> Item 54: Statement (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14)
+- creation IC 1697 -> Item 55: Statement (location: (source ID: 32, lines: 49..50, bytes: 1767..1816), hits: 14)
+- creation IC 1755 -> Item 56: Line (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14)
+- creation IC 1755 -> Item 57: Statement (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14)
+- creation IC 1765 -> Item 58: Statement (location: (source ID: 32, lines: 51..52, bytes: 1862..1907), hits: 14)
+- creation IC 1816 -> Item 59: Line (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14)
+- creation IC 1816 -> Item 60: Statement (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14)
+- creation IC 1817 -> Item 61: Statement (location: (source ID: 32, lines: 52..53, bytes: 1938..1987), hits: 14)
+- creation IC 1896 -> Item 62: Line (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14)
+- creation IC 1896 -> Item 63: Statement (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14)
+- creation IC 1986 -> Item 64: Line (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14)
+- creation IC 1986 -> Item 65: Statement (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14)
+-  runtime IC 322 -> Item 37: Line (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0)
+-  runtime IC 322 -> Item 38: Function "getSepoliaEthConfig" (location: (source ID: 32, lines: 32..41, bytes: 970..1423), hits: 0)
+-  runtime IC 1703 -> Item 39: Line (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0)
+-  runtime IC 1703 -> Item 40: Statement (location: (source ID: 32, lines: 33..40, bytes: 1054..1416), hits: 0)
+-  runtime IC 228 -> Item 41: Line (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14)
+-  runtime IC 228 -> Item 42: Function "getOrCreateAnvilConfig" (location: (source ID: 32, lines: 42..62, bytes: 1429..2292), hits: 14)
+-  runtime IC 441 -> Item 43: Line (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14)
+-  runtime IC 441 -> Item 44: Statement (location: (source ID: 32, lines: 43..44, bytes: 1515..1564), hits: 14)
+-  runtime IC 527 -> Item 45: Branch (branch: 1, path: 0) (location: (source ID: 32, lines: 43..46, bytes: 1566..1617), hits: 0)
+-  runtime IC 527 -> Item 46: Line (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0)
+-  runtime IC 527 -> Item 47: Statement (location: (source ID: 32, lines: 44..45, bytes: 1580..1606), hits: 0)
+-  runtime IC 917 -> Item 48: Line (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14)
+-  runtime IC 917 -> Item 49: Statement (location: (source ID: 32, lines: 47..48, bytes: 1627..1646), hits: 14)
+-  runtime IC 1007 -> Item 50: Line (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14)
+-  runtime IC 1007 -> Item 51: Statement (location: (source ID: 32, lines: 48..49, bytes: 1656..1736), hits: 14)
+-  runtime IC 1016 -> Item 52: Statement (location: (source ID: 32, lines: 48..49, bytes: 1691..1736), hits: 14)
+-  runtime IC 1067 -> Item 53: Line (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14)
+-  runtime IC 1067 -> Item 54: Statement (location: (source ID: 32, lines: 49..50, bytes: 1746..1816), hits: 14)
+-  runtime IC 1068 -> Item 55: Statement (location: (source ID: 32, lines: 49..50, bytes: 1767..1816), hits: 14)
+-  runtime IC 1126 -> Item 56: Line (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14)
+-  runtime IC 1126 -> Item 57: Statement (location: (source ID: 32, lines: 51..52, bytes: 1827..1907), hits: 14)
+-  runtime IC 1136 -> Item 58: Statement (location: (source ID: 32, lines: 51..52, bytes: 1862..1907), hits: 14)
+-  runtime IC 1187 -> Item 59: Line (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14)
+-  runtime IC 1187 -> Item 60: Statement (location: (source ID: 32, lines: 52..53, bytes: 1917..1987), hits: 14)
+-  runtime IC 1188 -> Item 61: Statement (location: (source ID: 32, lines: 52..53, bytes: 1938..1987), hits: 14)
+-  runtime IC 1267 -> Item 62: Line (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14)
+-  runtime IC 1267 -> Item 63: Statement (location: (source ID: 32, lines: 53..54, bytes: 1997..2015), hits: 14)
+-  runtime IC 1357 -> Item 64: Line (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14)
+-  runtime IC 1357 -> Item 65: Statement (location: (source ID: 32, lines: 54..61, bytes: 2025..2285), hits: 14)
+
+Anchors for Contract "DSCEngine" (solc 0.8.30, source ID 33):
+- creation IC 5 -> Item 74: Line (location: (source ID: 33, lines: 105..118, bytes: 3748..4502), hits: 15)
+- creation IC 5 -> Item 75: Function "constructor" (location: (source ID: 33, lines: 105..118, bytes: 3748..4502), hits: 15)
+- creation IC 86 -> Item 76: Line (location: (source ID: 33, lines: 107..108, bytes: 3955..4006), hits: 15)
+- creation IC 86 -> Item 77: Statement (location: (source ID: 33, lines: 107..108, bytes: 3955..4006), hits: 15)
+- creation IC 95 -> Item 78: Branch (branch: 0, path: 0) (location: (source ID: 33, lines: 107..110, bytes: 4008..4104), hits: 1)
+- creation IC 95 -> Item 79: Line (location: (source ID: 33, lines: 108..109, bytes: 4022..4093), hits: 1)
+- creation IC 95 -> Item 80: Statement (location: (source ID: 33, lines: 108..109, bytes: 4022..4093), hits: 1)
+- creation IC 145 -> Item 81: Line (location: (source ID: 33, lines: 112..113, bytes: 4259..4272), hits: 14)
+- creation IC 145 -> Item 82: Statement (location: (source ID: 33, lines: 112..113, bytes: 4259..4272), hits: 14)
+- creation IC 150 -> Item 83: Statement (location: (source ID: 33, lines: 112..113, bytes: 4274..4300), hits: 42)
+- creation IC 455 -> Item 84: Statement (location: (source ID: 33, lines: 112..113, bytes: 4302..4305), hits: 28)
+- creation IC 159 -> Item 85: Line (location: (source ID: 33, lines: 113..114, bytes: 4321..4376), hits: 28)
+- creation IC 159 -> Item 86: Statement (location: (source ID: 33, lines: 113..114, bytes: 4321..4376), hits: 28)
+- creation IC 333 -> Item 87: Line (location: (source ID: 33, lines: 114..115, bytes: 4390..4432), hits: 28)
+- creation IC 333 -> Item 88: Statement (location: (source ID: 33, lines: 114..115, bytes: 4390..4432), hits: 28)
+- creation IC 469 -> Item 89: Line (location: (source ID: 33, lines: 116..117, bytes: 4452..4495), hits: 14)
+- creation IC 469 -> Item 90: Statement (location: (source ID: 33, lines: 116..117, bytes: 4452..4495), hits: 14)
+-  runtime IC 751 -> Item 66: Line (location: (source ID: 33, lines: 91..95, bytes: 3407..3500), hits: 1)
+-  runtime IC 751 -> Item 67: Function "mustBeAboveZero" (location: (source ID: 33, lines: 91..95, bytes: 3407..3500), hits: 1)
+-  runtime IC 751 -> Item 68: Line (location: (source ID: 33, lines: 92..93, bytes: 3458..3482), hits: 1)
+-  runtime IC 751 -> Item 69: Statement (location: (source ID: 33, lines: 92..93, bytes: 3458..3482), hits: 1)
+-  runtime IC 1354 -> Item 70: Line (location: (source ID: 33, lines: 96..101, bytes: 3506..3661), hits: 10)
+-  runtime IC 1354 -> Item 71: Function "isAllowedToken" (location: (source ID: 33, lines: 96..101, bytes: 3506..3661), hits: 10)
+-  runtime IC 1354 -> Item 72: Line (location: (source ID: 33, lines: 98..99, bytes: 3621..3643), hits: 10)
+-  runtime IC 1354 -> Item 73: Statement (location: (source ID: 33, lines: 98..99, bytes: 3621..3643), hits: 10)
+-  runtime IC 535 -> Item 91: Line (location: (source ID: 33, lines: 131..139, bytes: 5210..5479), hits: 7)
+-  runtime IC 535 -> Item 92: Function "depositCollateralAndMintDsc" (location: (source ID: 33, lines: 131..139, bytes: 5210..5479), hits: 7)
+-  runtime IC 2681 -> Item 93: Line (location: (source ID: 33, lines: 136..137, bytes: 5379..5438), hits: 7)
+-  runtime IC 2681 -> Item 94: Statement (location: (source ID: 33, lines: 136..137, bytes: 5379..5438), hits: 7)
+-  runtime IC 2691 -> Item 95: Line (location: (source ID: 33, lines: 137..138, bytes: 5448..5472), hits: 7)
+-  runtime IC 2691 -> Item 96: Statement (location: (source ID: 33, lines: 137..138, bytes: 5448..5472), hits: 7)
+-  runtime IC 383 -> Item 97: Line (location: (source ID: 33, lines: 145..161, bytes: 5714..6428), hits: 4)
+-  runtime IC 383 -> Item 98: Function "depositCollateral" (location: (source ID: 33, lines: 145..161, bytes: 5714..6428), hits: 4)
+-  runtime IC 1371 -> Item 99: Line (location: (source ID: 33, lines: 152..153, bytes: 5986..6062), hits: 9)
+-  runtime IC 1371 -> Item 100: Statement (location: (source ID: 33, lines: 152..153, bytes: 5986..6062), hits: 9)
+-  runtime IC 1513 -> Item 101: Line (location: (source ID: 33, lines: 153..154, bytes: 6072..6150), hits: 9)
+-  runtime IC 1513 -> Item 102: Statement (location: (source ID: 33, lines: 153..154, bytes: 6072..6150), hits: 9)
+-  runtime IC 1604 -> Item 103: Line (location: (source ID: 33, lines: 156..157, bytes: 6236..6339), hits: 9)
+-  runtime IC 1604 -> Item 104: Statement (location: (source ID: 33, lines: 156..157, bytes: 6236..6339), hits: 9)
+-  runtime IC 1605 -> Item 105: Statement (location: (source ID: 33, lines: 156..157, bytes: 6251..6339), hits: 9)
+-  runtime IC 1732 -> Item 106: Line (location: (source ID: 33, lines: 157..158, bytes: 6353..6361), hits: 9)
+-  runtime IC 1732 -> Item 107: Statement (location: (source ID: 33, lines: 157..158, bytes: 6353..6361), hits: 9)
+-  runtime IC 1737 -> Item 108: Branch (branch: 1, path: 0) (location: (source ID: 33, lines: 157..160, bytes: 6363..6422), hits: 0)
+-  runtime IC 1737 -> Item 109: Line (location: (source ID: 33, lines: 158..159, bytes: 6377..6411), hits: 0)
+-  runtime IC 1737 -> Item 110: Statement (location: (source ID: 33, lines: 158..159, bytes: 6377..6411), hits: 0)
+-  runtime IC 563 -> Item 111: Line (location: (source ID: 33, lines: 169..175, bytes: 6738..6983), hits: 1)
+-  runtime IC 563 -> Item 112: Function "redeemCollateralForDsc" (location: (source ID: 33, lines: 169..175, bytes: 6738..6983), hits: 1)
+-  runtime IC 2705 -> Item 113: Line (location: (source ID: 33, lines: 172..173, bytes: 6884..6908), hits: 1)
+-  runtime IC 2705 -> Item 114: Statement (location: (source ID: 33, lines: 172..173, bytes: 6884..6908), hits: 1)
+-  runtime IC 2714 -> Item 115: Line (location: (source ID: 33, lines: 173..174, bytes: 6918..6976), hits: 1)
+-  runtime IC 2714 -> Item 116: Statement (location: (source ID: 33, lines: 173..174, bytes: 6918..6976), hits: 1)
+-  runtime IC 355 -> Item 117: Line (location: (source ID: 33, lines: 176..184, bytes: 6989..7306), hits: 2)
+-  runtime IC 355 -> Item 118: Function "redeemCollateral" (location: (source ID: 33, lines: 176..184, bytes: 6989..7306), hits: 2)
+-  runtime IC 1309 -> Item 119: Line (location: (source ID: 33, lines: 181..182, bytes: 7165..7248), hits: 3)
+-  runtime IC 1309 -> Item 120: Statement (location: (source ID: 33, lines: 181..182, bytes: 7165..7248), hits: 3)
+-  runtime IC 1321 -> Item 121: Line (location: (source ID: 33, lines: 182..183, bytes: 7258..7299), hits: 3)
+-  runtime IC 1321 -> Item 122: Statement (location: (source ID: 33, lines: 182..183, bytes: 7258..7299), hits: 3)
+-  runtime IC 507 -> Item 123: Line (location: (source ID: 33, lines: 189..199, bytes: 7452..7845), hits: 0)
+-  runtime IC 507 -> Item 124: Function "mintDsc" (location: (source ID: 33, lines: 189..199, bytes: 7452..7845), hits: 0)
+-  runtime IC 2363 -> Item 125: Line (location: (source ID: 33, lines: 191..192, bytes: 7605..7646), hits: 7)
+-  runtime IC 2363 -> Item 126: Statement (location: (source ID: 33, lines: 191..192, bytes: 7605..7646), hits: 7)
+-  runtime IC 2446 -> Item 127: Line (location: (source ID: 33, lines: 192..193, bytes: 7656..7697), hits: 7)
+-  runtime IC 2446 -> Item 128: Statement (location: (source ID: 33, lines: 192..193, bytes: 7656..7697), hits: 7)
+-  runtime IC 2455 -> Item 129: Line (location: (source ID: 33, lines: 194..195, bytes: 7708..7761), hits: 7)
+-  runtime IC 2455 -> Item 130: Statement (location: (source ID: 33, lines: 194..195, bytes: 7708..7761), hits: 7)
+-  runtime IC 2456 -> Item 131: Statement (location: (source ID: 33, lines: 194..195, bytes: 7722..7761), hits: 7)
+-  runtime IC 2613 -> Item 132: Line (location: (source ID: 33, lines: 195..196, bytes: 7775..7782), hits: 7)
+-  runtime IC 2613 -> Item 133: Statement (location: (source ID: 33, lines: 195..196, bytes: 7775..7782), hits: 7)
+-  runtime IC 2618 -> Item 134: Branch (branch: 2, path: 0) (location: (source ID: 33, lines: 195..198, bytes: 7784..7839), hits: 0)
+-  runtime IC 2618 -> Item 135: Line (location: (source ID: 33, lines: 196..197, bytes: 7798..7828), hits: 0)
+-  runtime IC 2618 -> Item 136: Statement (location: (source ID: 33, lines: 196..197, bytes: 7798..7828), hits: 0)
+-  runtime IC 591 -> Item 137: Line (location: (source ID: 33, lines: 200..204, bytes: 7851..8067), hits: 1)
+-  runtime IC 591 -> Item 138: Function "burnDsc" (location: (source ID: 33, lines: 200..204, bytes: 7851..8067), hits: 1)
+-  runtime IC 2739 -> Item 139: Line (location: (source ID: 33, lines: 201..202, bytes: 7925..7965), hits: 2)
+-  runtime IC 2739 -> Item 140: Statement (location: (source ID: 33, lines: 201..202, bytes: 7925..7965), hits: 2)
+-  runtime IC 2750 -> Item 141: Line (location: (source ID: 33, lines: 202..203, bytes: 7975..8016), hits: 2)
+-  runtime IC 2750 -> Item 142: Statement (location: (source ID: 33, lines: 202..203, bytes: 7975..8016), hits: 2)
+-  runtime IC 230 -> Item 143: Line (location: (source ID: 33, lines: 221..242, bytes: 9117..10103), hits: 1)
+-  runtime IC 230 -> Item 144: Function "liquidate" (location: (source ID: 33, lines: 221..242, bytes: 9117..10103), hits: 1)
+-  runtime IC 768 -> Item 145: Line (location: (source ID: 33, lines: 222..223, bytes: 9252..9306), hits: 1)
+-  runtime IC 768 -> Item 146: Statement (location: (source ID: 33, lines: 222..223, bytes: 9252..9306), hits: 1)
+-  runtime IC 769 -> Item 147: Statement (location: (source ID: 33, lines: 222..223, bytes: 9287..9306), hits: 1)
+-  runtime IC 789 -> Item 148: Line (location: (source ID: 33, lines: 223..224, bytes: 9320..9365), hits: 1)
+-  runtime IC 789 -> Item 149: Statement (location: (source ID: 33, lines: 223..224, bytes: 9320..9365), hits: 1)
+-  runtime IC 795 -> Item 150: Branch (branch: 3, path: 0) (location: (source ID: 33, lines: 223..226, bytes: 9367..9426), hits: 1)
+-  runtime IC 795 -> Item 151: Line (location: (source ID: 33, lines: 224..225, bytes: 9381..9415), hits: 1)
+-  runtime IC 795 -> Item 152: Statement (location: (source ID: 33, lines: 224..225, bytes: 9381..9415), hits: 1)
+-  runtime IC 845 -> Item 153: Line (location: (source ID: 33, lines: 227..228, bytes: 9436..9519), hits: 0)
+-  runtime IC 845 -> Item 154: Statement (location: (source ID: 33, lines: 227..228, bytes: 9436..9519), hits: 0)
+-  runtime IC 846 -> Item 155: Statement (location: (source ID: 33, lines: 227..228, bytes: 9473..9519), hits: 0)
+-  runtime IC 858 -> Item 156: Line (location: (source ID: 33, lines: 229..230, bytes: 9530..9628), hits: 0)
+-  runtime IC 858 -> Item 157: Statement (location: (source ID: 33, lines: 229..230, bytes: 9530..9628), hits: 0)
+-  runtime IC 863 -> Item 158: Statement (location: (source ID: 33, lines: 229..230, bytes: 9556..9628), hits: 0)
+-  runtime IC 886 -> Item 159: Line (location: (source ID: 33, lines: 231..232, bytes: 9639..9717), hits: 0)
+-  runtime IC 886 -> Item 160: Statement (location: (source ID: 33, lines: 231..232, bytes: 9639..9717), hits: 0)
+-  runtime IC 887 -> Item 161: Statement (location: (source ID: 33, lines: 231..232, bytes: 9673..9717), hits: 0)
+-  runtime IC 901 -> Item 162: Line (location: (source ID: 33, lines: 233..234, bytes: 9728..9767), hits: 0)
+-  runtime IC 901 -> Item 163: Statement (location: (source ID: 33, lines: 233..234, bytes: 9728..9767), hits: 0)
+-  runtime IC 912 -> Item 164: Line (location: (source ID: 33, lines: 234..235, bytes: 9777..9849), hits: 0)
+-  runtime IC 912 -> Item 165: Statement (location: (source ID: 33, lines: 234..235, bytes: 9777..9849), hits: 0)
+-  runtime IC 924 -> Item 166: Line (location: (source ID: 33, lines: 236..237, bytes: 9860..9912), hits: 0)
+-  runtime IC 924 -> Item 167: Statement (location: (source ID: 33, lines: 236..237, bytes: 9860..9912), hits: 0)
+-  runtime IC 925 -> Item 168: Statement (location: (source ID: 33, lines: 236..237, bytes: 9893..9912), hits: 0)
+-  runtime IC 936 -> Item 169: Line (location: (source ID: 33, lines: 237..238, bytes: 9926..9976), hits: 0)
+-  runtime IC 936 -> Item 170: Statement (location: (source ID: 33, lines: 237..238, bytes: 9926..9976), hits: 0)
+-  runtime IC 943 -> Item 171: Branch (branch: 4, path: 0) (location: (source ID: 33, lines: 237..240, bytes: 9978..10046), hits: 0)
+-  runtime IC 943 -> Item 172: Line (location: (source ID: 33, lines: 238..239, bytes: 9992..10035), hits: 0)
+-  runtime IC 943 -> Item 173: Statement (location: (source ID: 33, lines: 238..239, bytes: 9992..10035), hits: 0)
+-  runtime IC 993 -> Item 174: Line (location: (source ID: 33, lines: 240..241, bytes: 10055..10096), hits: 0)
+-  runtime IC 993 -> Item 175: Statement (location: (source ID: 33, lines: 240..241, bytes: 10055..10096), hits: 0)
+-  runtime IC 2762 -> Item 176: Line (location: (source ID: 33, lines: 248..253, bytes: 10299..10450), hits: 24)
+-  runtime IC 2762 -> Item 177: Function "_mustBeAboveZero" (location: (source ID: 33, lines: 248..253, bytes: 10299..10450), hits: 24)
+-  runtime IC 2763 -> Item 178: Line (location: (source ID: 33, lines: 249..250, bytes: 10370..10382), hits: 24)
+-  runtime IC 2763 -> Item 179: Statement (location: (source ID: 33, lines: 249..250, bytes: 10370..10382), hits: 24)
+-  runtime IC 2770 -> Item 180: Branch (branch: 5, path: 0) (location: (source ID: 33, lines: 249..252, bytes: 10384..10444), hits: 1)
+-  runtime IC 2770 -> Item 181: Line (location: (source ID: 33, lines: 250..251, bytes: 10398..10433), hits: 1)
+-  runtime IC 2770 -> Item 182: Statement (location: (source ID: 33, lines: 250..251, bytes: 10398..10433), hits: 1)
+-  runtime IC 4023 -> Item 183: Line (location: (source ID: 33, lines: 254..259, bytes: 10456..10624), hits: 10)
+-  runtime IC 4023 -> Item 184: Function "_isAllowedToken" (location: (source ID: 33, lines: 254..259, bytes: 10456..10624), hits: 10)
+-  runtime IC 4024 -> Item 185: Line (location: (source ID: 33, lines: 255..256, bytes: 10524..10556), hits: 10)
+-  runtime IC 4024 -> Item 186: Statement (location: (source ID: 33, lines: 255..256, bytes: 10524..10556), hits: 10)
+-  runtime IC 4166 -> Item 187: Branch (branch: 6, path: 0) (location: (source ID: 33, lines: 255..258, bytes: 10558..10618), hits: 1)
+-  runtime IC 4166 -> Item 188: Line (location: (source ID: 33, lines: 256..257, bytes: 10572..10607), hits: 1)
+-  runtime IC 4166 -> Item 189: Statement (location: (source ID: 33, lines: 256..257, bytes: 10572..10607), hits: 1)
+-  runtime IC 3833 -> Item 190: Line (location: (source ID: 33, lines: 262..268, bytes: 10750..10994), hits: 12)
+-  runtime IC 3833 -> Item 191: Function "_revertIfHealthFactorIsBroken" (location: (source ID: 33, lines: 262..268, bytes: 10750..10994), hits: 12)
+-  runtime IC 3834 -> Item 192: Line (location: (source ID: 33, lines: 263..264, bytes: 10827..10873), hits: 12)
+-  runtime IC 3834 -> Item 193: Statement (location: (source ID: 33, lines: 263..264, bytes: 10827..10873), hits: 12)
+-  runtime IC 3835 -> Item 194: Statement (location: (source ID: 33, lines: 263..264, bytes: 10854..10873), hits: 12)
+-  runtime IC 3855 -> Item 195: Line (location: (source ID: 33, lines: 264..265, bytes: 10887..10923), hits: 12)
+-  runtime IC 3855 -> Item 196: Statement (location: (source ID: 33, lines: 264..265, bytes: 10887..10923), hits: 12)
+-  runtime IC 3862 -> Item 197: Branch (branch: 7, path: 0) (location: (source ID: 33, lines: 264..267, bytes: 10925..10988), hits: 1)
+-  runtime IC 3862 -> Item 198: Line (location: (source ID: 33, lines: 265..266, bytes: 10939..10977), hits: 1)
+-  runtime IC 3862 -> Item 199: Statement (location: (source ID: 33, lines: 265..266, bytes: 10939..10977), hits: 1)
+-  runtime IC 2856 -> Item 200: Line (location: (source ID: 33, lines: 273..278, bytes: 11128..11497), hits: 13)
+-  runtime IC 2856 -> Item 201: Function "_healthFactor" (location: (source ID: 33, lines: 273..278, bytes: 11128..11497), hits: 13)
+-  runtime IC 2858 -> Item 202: Line (location: (source ID: 33, lines: 274..275, bytes: 11206..11291), hits: 13)
+-  runtime IC 2858 -> Item 203: Statement (location: (source ID: 33, lines: 274..275, bytes: 11206..11291), hits: 13)
+-  runtime IC 2860 -> Item 204: Statement (location: (source ID: 33, lines: 274..275, bytes: 11263..11291), hits: 13)
+-  runtime IC 2873 -> Item 205: Line (location: (source ID: 33, lines: 275..276, bytes: 11301..11412), hits: 13)
+-  runtime IC 2873 -> Item 206: Statement (location: (source ID: 33, lines: 275..276, bytes: 11301..11412), hits: 13)
+-  runtime IC 2878 -> Item 207: Statement (location: (source ID: 33, lines: 275..276, bytes: 11342..11412), hits: 13)
+-  runtime IC 2901 -> Item 208: Line (location: (source ID: 33, lines: 276..277, bytes: 11422..11490), hits: 13)
+-  runtime IC 2901 -> Item 209: Statement (location: (source ID: 33, lines: 276..277, bytes: 11422..11490), hits: 13)
+-  runtime IC 2901 -> Item 210: Statement (location: (source ID: 33, lines: 276..277, bytes: 11429..11490), hits: 13)
+-  runtime IC 3941 -> Item 211: Line (location: (source ID: 33, lines: 281..289, bytes: 11697..11961), hits: 18)
+-  runtime IC 3941 -> Item 212: Function "_getAccountInformation" (location: (source ID: 33, lines: 281..289, bytes: 11697..11961), hits: 18)
+-  runtime IC 3944 -> Item 213: Line (location: (source ID: 33, lines: 286..287, bytes: 11857..11890), hits: 18)
+-  runtime IC 3944 -> Item 214: Statement (location: (source ID: 33, lines: 286..287, bytes: 11857..11890), hits: 18)
+-  runtime IC 4008 -> Item 215: Line (location: (source ID: 33, lines: 287..288, bytes: 11900..11954), hits: 18)
+-  runtime IC 4008 -> Item 216: Statement (location: (source ID: 33, lines: 287..288, bytes: 11900..11954), hits: 18)
+-  runtime IC 3379 -> Item 217: Line (location: (source ID: 33, lines: 290..299, bytes: 11967..12427), hits: 3)
+-  runtime IC 3379 -> Item 218: Function "_redeemCollateral" (location: (source ID: 33, lines: 290..299, bytes: 11967..12427), hits: 3)
+-  runtime IC 3380 -> Item 219: Line (location: (source ID: 33, lines: 291..292, bytes: 12096..12166), hits: 3)
+-  runtime IC 3380 -> Item 220: Statement (location: (source ID: 33, lines: 291..292, bytes: 12096..12166), hits: 3)
+-  runtime IC 3522 -> Item 221: Line (location: (source ID: 33, lines: 292..293, bytes: 12176..12251), hits: 3)
+-  runtime IC 3522 -> Item 222: Statement (location: (source ID: 33, lines: 292..293, bytes: 12176..12251), hits: 3)
+-  runtime IC 3646 -> Item 223: Line (location: (source ID: 33, lines: 294..295, bytes: 12262..12338), hits: 3)
+-  runtime IC 3646 -> Item 224: Statement (location: (source ID: 33, lines: 294..295, bytes: 12262..12338), hits: 3)
+-  runtime IC 3647 -> Item 225: Statement (location: (source ID: 33, lines: 294..295, bytes: 12277..12338), hits: 3)
+-  runtime IC 3772 -> Item 226: Line (location: (source ID: 33, lines: 295..296, bytes: 12352..12360), hits: 3)
+-  runtime IC 3772 -> Item 227: Statement (location: (source ID: 33, lines: 295..296, bytes: 12352..12360), hits: 3)
+-  runtime IC 3777 -> Item 228: Branch (branch: 8, path: 0) (location: (source ID: 33, lines: 295..298, bytes: 12362..12421), hits: 0)
+-  runtime IC 3777 -> Item 229: Line (location: (source ID: 33, lines: 296..297, bytes: 12376..12410), hits: 0)
+-  runtime IC 3777 -> Item 230: Statement (location: (source ID: 33, lines: 296..297, bytes: 12376..12410), hits: 0)
+-  runtime IC 2941 -> Item 231: Line (location: (source ID: 33, lines: 304..314, bytes: 12585..12936), hits: 2)
+-  runtime IC 2941 -> Item 232: Function "_burnDsc" (location: (source ID: 33, lines: 304..314, bytes: 12585..12936), hits: 2)
+-  runtime IC 2942 -> Item 233: Line (location: (source ID: 33, lines: 305..306, bytes: 12683..12724), hits: 2)
+-  runtime IC 2942 -> Item 234: Statement (location: (source ID: 33, lines: 305..306, bytes: 12683..12724), hits: 2)
+-  runtime IC 3025 -> Item 235: Line (location: (source ID: 33, lines: 307..308, bytes: 12735..12809), hits: 2)
+-  runtime IC 3025 -> Item 236: Statement (location: (source ID: 33, lines: 307..308, bytes: 12735..12809), hits: 2)
+-  runtime IC 3026 -> Item 237: Statement (location: (source ID: 33, lines: 307..308, bytes: 12750..12809), hits: 2)
+-  runtime IC 3185 -> Item 238: Line (location: (source ID: 33, lines: 308..309, bytes: 12823..12831), hits: 2)
+-  runtime IC 3185 -> Item 239: Statement (location: (source ID: 33, lines: 308..309, bytes: 12823..12831), hits: 2)
+-  runtime IC 3190 -> Item 240: Branch (branch: 9, path: 0) (location: (source ID: 33, lines: 308..311, bytes: 12833..12892), hits: 0)
+-  runtime IC 3190 -> Item 241: Line (location: (source ID: 33, lines: 309..310, bytes: 12847..12881), hits: 0)
+-  runtime IC 3190 -> Item 242: Statement (location: (source ID: 33, lines: 309..310, bytes: 12847..12881), hits: 0)
+-  runtime IC 3240 -> Item 243: Line (location: (source ID: 33, lines: 312..313, bytes: 12902..12929), hits: 2)
+-  runtime IC 3240 -> Item 244: Statement (location: (source ID: 33, lines: 312..313, bytes: 12902..12929), hits: 2)
+-  runtime IC 307 -> Item 245: Line (location: (source ID: 33, lines: 318..326, bytes: 13092..13504), hits: 0)
+-  runtime IC 307 -> Item 246: Function "getAccountCollateralValue" (location: (source ID: 33, lines: 318..326, bytes: 13092..13504), hits: 0)
+-  runtime IC 1042 -> Item 247: Line (location: (source ID: 33, lines: 319..320, bytes: 13212..13225), hits: 18)
+-  runtime IC 1042 -> Item 248: Statement (location: (source ID: 33, lines: 319..320, bytes: 13212..13225), hits: 18)
+-  runtime IC 1047 -> Item 249: Statement (location: (source ID: 33, lines: 319..320, bytes: 13227..13255), hits: 54)
+-  runtime IC 1272 -> Item 250: Statement (location: (source ID: 33, lines: 319..320, bytes: 13257..13260), hits: 36)
+-  runtime IC 1060 -> Item 251: Line (location: (source ID: 33, lines: 320..321, bytes: 13276..13312), hits: 36)
+-  runtime IC 1060 -> Item 252: Statement (location: (source ID: 33, lines: 320..321, bytes: 13276..13312), hits: 36)
+-  runtime IC 1123 -> Item 253: Line (location: (source ID: 33, lines: 321..322, bytes: 13326..13376), hits: 36)
+-  runtime IC 1123 -> Item 254: Statement (location: (source ID: 33, lines: 321..322, bytes: 13326..13376), hits: 36)
+-  runtime IC 1247 -> Item 255: Line (location: (source ID: 33, lines: 322..323, bytes: 13390..13445), hits: 36)
+-  runtime IC 1247 -> Item 256: Statement (location: (source ID: 33, lines: 322..323, bytes: 13390..13445), hits: 36)
+-  runtime IC 459 -> Item 259: Line (location: (source ID: 33, lines: 327..335, bytes: 13510..14031), hits: 1)
+-  runtime IC 459 -> Item 260: Function "getUsdValue" (location: (source ID: 33, lines: 327..335, bytes: 13510..14031), hits: 1)
+-  runtime IC 2072 -> Item 261: Line (location: (source ID: 33, lines: 328..329, bytes: 13602..13677), hits: 37)
+-  runtime IC 2072 -> Item 262: Statement (location: (source ID: 33, lines: 328..329, bytes: 13602..13677), hits: 37)
+-  runtime IC 2073 -> Item 263: Statement (location: (source ID: 33, lines: 328..329, bytes: 13636..13677), hits: 37)
+-  runtime IC 2167 -> Item 264: Line (location: (source ID: 33, lines: 329..330, bytes: 13687..13736), hits: 37)
+-  runtime IC 2167 -> Item 265: Statement (location: (source ID: 33, lines: 329..330, bytes: 13687..13736), hits: 37)
+-  runtime IC 2168 -> Item 266: Statement (location: (source ID: 33, lines: 329..330, bytes: 13709..13736), hits: 37)
+-  runtime IC 2283 -> Item 267: Line (location: (source ID: 33, lines: 332..333, bytes: 13909..13944), hits: 37)
+-  runtime IC 2283 -> Item 268: Statement (location: (source ID: 33, lines: 332..333, bytes: 13909..13944), hits: 37)
+-  runtime IC 2296 -> Item 269: Line (location: (source ID: 33, lines: 333..334, bytes: 13954..14024), hits: 37)
+-  runtime IC 2296 -> Item 270: Statement (location: (source ID: 33, lines: 333..334, bytes: 13954..14024), hits: 37)
+-  runtime IC 2296 -> Item 271: Statement (location: (source ID: 33, lines: 333..334, bytes: 13961..14024), hits: 37)
+-  runtime IC 411 -> Item 272: Line (location: (source ID: 33, lines: 336..343, bytes: 14037..14542), hits: 2)
+-  runtime IC 411 -> Item 273: Function "getTokenAmountFromUsd" (location: (source ID: 33, lines: 336..343, bytes: 14037..14542), hits: 2)
+-  runtime IC 1803 -> Item 274: Line (location: (source ID: 33, lines: 337..338, bytes: 14146..14221), hits: 2)
+-  runtime IC 1803 -> Item 275: Statement (location: (source ID: 33, lines: 337..338, bytes: 14146..14221), hits: 2)
+-  runtime IC 1804 -> Item 276: Statement (location: (source ID: 33, lines: 337..338, bytes: 14180..14221), hits: 2)
+-  runtime IC 1898 -> Item 277: Line (location: (source ID: 33, lines: 338..339, bytes: 14231..14280), hits: 2)
+-  runtime IC 1898 -> Item 278: Statement (location: (source ID: 33, lines: 338..339, bytes: 14231..14280), hits: 2)
+-  runtime IC 1899 -> Item 279: Statement (location: (source ID: 33, lines: 338..339, bytes: 14253..14280), hits: 2)
+-  runtime IC 2020 -> Item 280: Line (location: (source ID: 33, lines: 341..342, bytes: 14453..14535), hits: 2)
+-  runtime IC 2020 -> Item 281: Statement (location: (source ID: 33, lines: 341..342, bytes: 14453..14535), hits: 2)
+-  runtime IC 2020 -> Item 282: Statement (location: (source ID: 33, lines: 341..342, bytes: 14460..14535), hits: 2)
+-  runtime IC 258 -> Item 283: Line (location: (source ID: 33, lines: 344..347, bytes: 14548..14721), hits: 5)
+-  runtime IC 258 -> Item 284: Function "getAccountInformation" (location: (source ID: 33, lines: 344..347, bytes: 14548..14721), hits: 5)
+-  runtime IC 1023 -> Item 285: Line (location: (source ID: 33, lines: 345..346, bytes: 14679..14714), hits: 5)
+-  runtime IC 1023 -> Item 286: Statement (location: (source ID: 33, lines: 345..346, bytes: 14679..14714), hits: 5)
+-  runtime IC 1023 -> Item 287: Statement (location: (source ID: 33, lines: 345..346, bytes: 14686..14714), hits: 5)
+-  runtime IC 182 -> Item 288: Line (location: (source ID: 33, lines: 348..351, bytes: 14727..14880), hits: 3)
+-  runtime IC 182 -> Item 289: Function "getCollateralAmountDeposited" (location: (source ID: 33, lines: 348..351, bytes: 14727..14880), hits: 3)
+-  runtime IC 621 -> Item 290: Line (location: (source ID: 33, lines: 349..350, bytes: 14833..14873), hits: 3)
+-  runtime IC 621 -> Item 291: Statement (location: (source ID: 33, lines: 349..350, bytes: 14833..14873), hits: 3)
+
+Anchors for Contract "DecentralizedStableCoin" (solc 0.8.30, source ID 34):
+-  runtime IC 481 -> Item 292: Line (location: (source ID: 34, lines: 48..58, bytes: 1425..1783), hits: 2)
+-  runtime IC 481 -> Item 293: Function "burn" (location: (source ID: 34, lines: 48..58, bytes: 1425..1783), hits: 2)
+-  runtime IC 1216 -> Item 294: Line (location: (source ID: 34, lines: 49..50, bytes: 1492..1531), hits: 2)
+-  runtime IC 1216 -> Item 295: Statement (location: (source ID: 34, lines: 49..50, bytes: 1492..1531), hits: 2)
+-  runtime IC 1217 -> Item 296: Statement (location: (source ID: 34, lines: 49..50, bytes: 1510..1531), hits: 2)
+-  runtime IC 1228 -> Item 297: Line (location: (source ID: 34, lines: 50..51, bytes: 1545..1557), hits: 2)
+-  runtime IC 1228 -> Item 298: Statement (location: (source ID: 34, lines: 50..51, bytes: 1545..1557), hits: 2)
+-  runtime IC 1235 -> Item 299: Branch (branch: 0, path: 0) (location: (source ID: 34, lines: 50..53, bytes: 1559..1633), hits: 0)
+-  runtime IC 1235 -> Item 300: Line (location: (source ID: 34, lines: 51..52, bytes: 1573..1622), hits: 0)
+-  runtime IC 1235 -> Item 301: Statement (location: (source ID: 34, lines: 51..52, bytes: 1573..1622), hits: 0)
+-  runtime IC 1285 -> Item 302: Line (location: (source ID: 34, lines: 53..54, bytes: 1646..1663), hits: 2)
+-  runtime IC 1285 -> Item 303: Statement (location: (source ID: 34, lines: 53..54, bytes: 1646..1663), hits: 2)
+-  runtime IC 1293 -> Item 304: Branch (branch: 1, path: 0) (location: (source ID: 34, lines: 53..56, bytes: 1665..1748), hits: 0)
+-  runtime IC 1293 -> Item 305: Line (location: (source ID: 34, lines: 54..55, bytes: 1679..1737), hits: 0)
+-  runtime IC 1293 -> Item 306: Statement (location: (source ID: 34, lines: 54..55, bytes: 1679..1737), hits: 0)
+-  runtime IC 1343 -> Item 307: Line (location: (source ID: 34, lines: 56..57, bytes: 1757..1776), hits: 2)
+-  runtime IC 1343 -> Item 308: Statement (location: (source ID: 34, lines: 56..57, bytes: 1757..1776), hits: 2)
+-  runtime IC 433 -> Item 309: Line (location: (source ID: 34, lines: 59..69, bytes: 1789..2130), hits: 7)
+-  runtime IC 433 -> Item 310: Function "mint" (location: (source ID: 34, lines: 59..69, bytes: 1789..2130), hits: 7)
+-  runtime IC 1030 -> Item 311: Line (location: (source ID: 34, lines: 60..61, bytes: 1881..1898), hits: 7)
+-  runtime IC 1030 -> Item 312: Statement (location: (source ID: 34, lines: 60..61, bytes: 1881..1898), hits: 7)
+-  runtime IC 1081 -> Item 313: Branch (branch: 2, path: 0) (location: (source ID: 34, lines: 60..63, bytes: 1900..1973), hits: 0)
+-  runtime IC 1081 -> Item 314: Line (location: (source ID: 34, lines: 61..62, bytes: 1914..1962), hits: 0)
+-  runtime IC 1081 -> Item 315: Statement (location: (source ID: 34, lines: 61..62, bytes: 1914..1962), hits: 0)
+-  runtime IC 1131 -> Item 316: Line (location: (source ID: 34, lines: 63..64, bytes: 1986..1998), hits: 7)
+-  runtime IC 1131 -> Item 317: Statement (location: (source ID: 34, lines: 63..64, bytes: 1986..1998), hits: 7)
+-  runtime IC 1138 -> Item 318: Branch (branch: 3, path: 0) (location: (source ID: 34, lines: 63..66, bytes: 2000..2074), hits: 0)
+-  runtime IC 1138 -> Item 319: Line (location: (source ID: 34, lines: 64..65, bytes: 2014..2063), hits: 0)
+-  runtime IC 1138 -> Item 320: Statement (location: (source ID: 34, lines: 64..65, bytes: 2014..2063), hits: 0)
+-  runtime IC 1188 -> Item 321: Line (location: (source ID: 34, lines: 66..67, bytes: 2083..2102), hits: 7)
+-  runtime IC 1188 -> Item 322: Statement (location: (source ID: 34, lines: 66..67, bytes: 2083..2102), hits: 7)
+-  runtime IC 1198 -> Item 323: Line (location: (source ID: 34, lines: 67..68, bytes: 2112..2123), hits: 7)
+-  runtime IC 1198 -> Item 324: Statement (location: (source ID: 34, lines: 67..68, bytes: 2112..2123), hits: 7)
+
