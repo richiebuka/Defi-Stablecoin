@@ -179,6 +179,12 @@ contract DSCEngine is ReentrancyGuard {
         redeemCollateral(tokencollateralAddress, amountCollateral);
     }
 
+    /**
+     * 
+     * @param tokenCollateralAddress the collateral address to redeem
+     * @param amountCollateral amount of collateral to redeem
+     * the amountCollateral must be above 0
+     */
     function redeemCollateral(address tokenCollateralAddress, uint256 amountCollateral)
         public
         mustBeAboveZero(amountCollateral)
@@ -203,6 +209,10 @@ contract DSCEngine is ReentrancyGuard {
         }
     }
 
+    /**
+     * 
+     * @param amount the amount of Dsc to burn
+     */
     function burnDsc(uint256 amount) public mustBeAboveZero(amount) {
         _burnDsc(msg.sender, msg.sender, amount);
         _revertIfHealthFactorIsBroken(msg.sender); // I don't think this check will ever fail.
@@ -216,7 +226,7 @@ contract DSCEngine is ReentrancyGuard {
      * @param user The user who is insolvent. They have to have a _healthFactor below MIN_HEALTH_FACTOR.
      * @param debtToCover debtToCover: The amount of DSC you want to burn to cover the user's debt.
      * 
-     * @notice You can pertially liquidate a user
+     * @notice You can partially liquidate a user
      * @notice you'll get a 10% LIQUIDATION_BONUS for taking the user's collateral
      * @notice This function working assumes the protocol will be roughly 200% overcollaterized
      * in order for this to work.
@@ -249,12 +259,21 @@ contract DSCEngine is ReentrancyGuard {
     /////////////////////////////////////////
     //     Private & Internal Functions    //
     /////////////////////////////////////////
+    /**
+     * @dev Check if the amount is above zero. If it is not, revert the transaction.
+     * @param amount the amount to check
+     */
     function _mustBeAboveZero(uint256 _amount) internal pure {
         if (_amount <= 0) {
             revert DSCEngine__MustBeAboveZero();
         }
     }
 
+    /**
+     * @dev Check if the token is allowed to be used as collateral. This is done by checking if the token has a price feed in the sPriceFeeds mapping.
+     * If the token does not have a price feed, it is not allowed to be used as collateral and the function will revert.
+     * @param token the address of the token to check
+     */
     function _isAllowedToken(address token) internal view {
         if (sPriceFeeds[token] == address(0)) {
             revert DSCEngine__NotAllowedToken();
@@ -269,15 +288,23 @@ contract DSCEngine is ReentrancyGuard {
             revert DSCEngine__BreaksHealthFactor();
         }
     }
-
+    
     function _healthFactor(address user) private view returns (uint256) {
         (uint256 totalDscMinted, uint256 collateralValueInUsd) = _getAccountInformation(user);
         return _calculateHealthFactor(totalDscMinted, collateralValueInUsd);
     }
 
     /**
-     * Calculate the health factor of a user
-     * If the health factor is below 1, the user can be liquidated
+     * @dev This function calculates the health factor of a user based on their total minted DSC and the total value of their collateral in USD.
+     * The health factor is a measure of how close a user is to being undercollateralized. If the health factor is below 1, the user can be liquidated.
+     * The health factor is calculated as follows:
+     * (collateral value in USD * LIQUIDATION_THRESHOLD) / total DSC minted
+     * The LIQUIDATION_THRESHOLD is a percentage that determines how much of a buffer the user has before they can be liquidated. 
+     * For example, if the LIQUIDATION_THRESHOLD is 50, then the user can be liquidated if their collateral value in USD is less than 200% of their total DSC minted. 
+     * This is because (collateral value in USD * 50) / total DSC minted < 1 is the same as collateral value in USD < (total DSC minted * 100) / 50, which simplifies to collateral value in USD < total DSC minted * 2.
+     * @param totalDscMinted the total amount of DSC minted by the user
+     * @param collateralValueInUsd the total value of the user's collateral in USD
+     * @return the health factor of the user
      */
     function _calculateHealthFactor(uint256 totalDscMinted, uint256 collateralValueInUsd) internal pure returns (uint256) {
         if (totalDscMinted == 0) {
@@ -298,6 +325,13 @@ contract DSCEngine is ReentrancyGuard {
         collateralValueInUsd = getAccountCollateralValue(user);
     }
 
+    /**
+     * @dev Redeem collateral for a user
+     * @param from the address of the user whose collateral is being redeemed
+     * @param to the address to which the collateral will be transferred
+     * @param tokenCollateralAddress the address of the collateral token
+     * @param amountCollateral the amount of collateral to redeem
+     */
     function _redeemCollateral(address from, address to, address tokenCollateralAddress, uint256 amountCollateral) private {
         sCollateralDeposited[from][tokenCollateralAddress] -= amountCollateral;
         emit CollateralRedeemed(from, to, tokenCollateralAddress, amountCollateral);
@@ -311,6 +345,9 @@ contract DSCEngine is ReentrancyGuard {
     /**
      * @dev Low-level internal function, do not call unless the function calling it 
      * is checking for health factor being broken.
+     * @param onBehalfOf the address of the user whose DSC is being burned. This is not necessarily the same as the address of the caller because of liquidations.
+     * @param dscFrom the address from which the DSC will be transferred. This is not necessarily the same as the address of the caller because of liquidations.
+     * @param amountDscToBurn the amount of DSC to burn
      */
     function _burnDsc(address onBehalfOf, address dscFrom, uint256 amountDscToBurn) private {
         sDscMinted[onBehalfOf] -= amountDscToBurn;
@@ -326,10 +363,21 @@ contract DSCEngine is ReentrancyGuard {
     ////////////////////////////////////////////////////
     //     Public & External View & Pure Functions    //
     ////////////////////////////////////////////////////
+    /**
+     * @dev Calculate the health factor of a user. This is a public function that can be called by anyone, but it is not meant to be called by external contracts. It is meant to be used for testing and debugging purposes.
+     * @param totalDscMinted the total amount of DSC minted by the user
+     * @param collateralValueInUsd the total value of the user's collateral in USD
+     * @return the health factor of the user
+     */
     function calculateHealthFactor(uint256 totalDscMinted, uint256 collateralValueInUsd) external pure returns (uint256) {
         return _calculateHealthFactor(totalDscMinted, collateralValueInUsd);
     }
-
+    
+    /**
+     * @dev Get the total value of a user's collateral in USD
+     * @param user the address of the user
+     * @return totalCollateralValueInUsd the total value of the user's collateral in USD
+     */
     function getAccountCollateralValue(address user) public view returns (uint256 totalCollateralValueInUsd) {
         for (uint256 i = 0; i < sCollateralTokens.length; i++) {
             address token = sCollateralTokens[i];
@@ -339,6 +387,12 @@ contract DSCEngine is ReentrancyGuard {
         return totalCollateralValueInUsd;
     }
 
+    /**
+     * @dev Get the USD value of a given amount of a token
+     * @param token the address of the token
+     * @param amount the amount of the token
+     * @return the USD value of the given amount of the token
+     */
     function getUsdValue(address token, uint256 amount) public view returns (uint256) {
         AggregatorV3Interface priceFeed = AggregatorV3Interface(sPriceFeeds[token]);
         (, int256 price,,,) = priceFeed.staleCheckLatestRoundData();
@@ -348,6 +402,12 @@ contract DSCEngine is ReentrancyGuard {
         return ((priceInUsd * ADDITIONAL_FEED_PRECISION) * amount) / PRECISION;
     }
 
+    /**
+     * @dev Get the amount of a token you would get for a given USD amount
+     * @param token the address of the token
+     * @param usdAmountInWei the USD amount in wei (18 decimals)
+     * @return the amount of the token you would get for the given USD amount
+     */
     function getTokenAmountFromUsd(address token, uint256 usdAmountInWei) public view returns(uint256) {
         AggregatorV3Interface priceFeed = AggregatorV3Interface(sPriceFeeds[token]);
         (, int256 price,,,) = priceFeed.staleCheckLatestRoundData();
@@ -356,27 +416,51 @@ contract DSCEngine is ReentrancyGuard {
         return (usdAmountInWei * PRECISION) / (uint256(price) * ADDITIONAL_FEED_PRECISION);
     }
 
+    /**
+     * @dev Get the price feed address for a given collateral token
+     * @param token the address of the collateral token
+     * @return the address of the price feed for the given collateral token
+     */
     function getCollateralTokenPriceFeed(address token) external view returns (address) {
         return sPriceFeeds[token];
     }
 
+    /**
+     * @dev Get the total amount of DSC minted by a user and the total value of their collateral in USD
+     * @param user the address of the user
+     * @return the total amount of DSC minted by the user
+     */
     function getAccountInformation(address user) external view returns(uint256 totalDscMinted, uint256 collateralValueInUsd) {
         return _getAccountInformation(user);
     }
 
+    /**
+     * @dev Get the amount of a specific collateral token deposited by a user
+     * @param user the address of the user
+     * @param token the address of the collateral token
+     * @return the amount of the specified collateral token deposited by the user
+     */
     function getCollateralBalanceOfUser(address user, address token) public view returns(uint256) {
         return sCollateralDeposited[user][token];
     }
-
+     /**
+     * @dev Get the list of all collateral tokens
+     * @return an array of addresses of the collateral tokens
+     */
     function getCollateralTokens() public view returns(address[] memory) {
         return sCollateralTokens;
     }
 
+    /**
+     * @dev Get the health factor of a user
+     * @param user the address of the user
+     * @return the health factor of the user
+     */
     function getHealthFactor(address user) public view returns(uint256) {
         return _healthFactor(user);
     }
-
-     function getPrecision() external pure returns (uint256) {
+    
+    function getPrecision() external pure returns (uint256) {
         return PRECISION;
     }
 
